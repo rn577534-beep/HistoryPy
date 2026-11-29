@@ -122,7 +122,7 @@ def test_renderer_uses_sequential_controls_when_format_switching_is_disabled():
     assert 'id="previous-section"' in output
     assert 'id="next-section"' in output
     assert 'data-active-index="2"' in output
-    assert "পরের অংশ" in output
+    assert "Next section" in output
 
 
 def test_renderer_keeps_free_switching_by_default():
