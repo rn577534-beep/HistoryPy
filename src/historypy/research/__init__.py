@@ -181,6 +181,7 @@ from historypy.research.dossier import (
 from historypy.research.verification import ClaimAssessment, assess_claim
 from historypy.research.learning import learning_experience_data
 from historypy.research.learning_engine import LearningPreferences, create_learning_path
+from historypy.research.learning_html import render_learning_path_html
 from historypy.research.workflow import (
     HistoricalResearchWorkflow,
     IntegratedResearchReport,
@@ -362,4 +363,5 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "learning_experience_data",
     "LearningPreferences",
     "create_learning_path",
+    "render_learning_path_html",
 ]

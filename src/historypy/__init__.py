@@ -212,6 +212,7 @@ from historypy.research import (
     learning_experience_data,
     LearningPreferences,
     create_learning_path,
+    render_learning_path_html,
     run_retrieval_benchmark,
     search_dataset,
     select_paths_by_temporal_policy,
@@ -443,4 +444,5 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "learning_experience_data",
     "LearningPreferences",
     "create_learning_path",
+    "render_learning_path_html",
 ]

@@ -1,0 +1,54 @@
+"""Tests for the self-contained student learning HTML renderer."""
+
+import pytest
+
+from historypy import (
+    EvidenceLink,
+    HistoricalClaim,
+    HistoricalDataset,
+    HistoricalDate,
+    HistoricalEvent,
+    HistoricalPlace,
+    SourceRecord,
+    create_learning_path,
+    render_learning_path_html,
+)
+
+
+def make_path():
+    date = HistoricalDate(
+        earliest_year=1200, latest_year=1200, precision="year", calendar="gregorian"
+    )
+    source = SourceRecord("s", "A source", "primary", url="https://example.org/source")
+    claim = HistoricalClaim("c", "Recorded claim.", event_ids=("e",))
+    event = HistoricalEvent(
+        "e", "Recorded event", date, summary="<script>alert(1)</script>",
+        place_ids=("p",), source_ids=("s",),
+    )
+    place = HistoricalPlace("p", "Recorded place", latitude=23.7, longitude=90.4)
+    dataset = HistoricalDataset(
+        sources=(source,), claims=(claim,), events=(event,), places=(place,),
+        evidence=(EvidenceLink("c", "s", "supports", locator="page 1"),),
+    )
+    return create_learning_path(dataset, "e")
+
+
+def test_renderer_outputs_accessible_seven_tab_interface_without_tests():
+    output = render_learning_path_html(make_path())
+    assert output.count(' role="tab" ') == 7
+    assert output.count('role="tabpanel"') == 7
+    assert "aria-selected=" in output
+    assert "Quiz" not in output
+    assert "prefers-reduced-motion" in output
+
+
+def test_renderer_escapes_dataset_text_and_rejects_unsafe_links():
+    output = render_learning_path_html(make_path())
+    assert "<script>alert(1)</script>" not in output
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in output
+    assert 'href="javascript:' not in output
+
+
+def test_renderer_requires_all_seven_sections():
+    with pytest.raises(ValueError, match="missing sections"):
+        render_learning_path_html({"learning_path": []})
