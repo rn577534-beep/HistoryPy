@@ -127,3 +127,11 @@ historypy learn dataset.json EVENT_ID --language bn --guided --output study.html
 
 The learner moves through the chosen route with Previous/Next controls. Without
 `--guided`, all seven section tabs remain directly selectable.
+
+
+## Accessible reading display controls
+
+The standalone HTML learner view includes accessible controls to increase or decrease
+reading text size and toggle wider line spacing. These controls affect only the
+currently open document, use bounded size steps, and do not save or transmit learner
+preferences.

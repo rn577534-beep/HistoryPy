@@ -131,3 +131,19 @@ def test_renderer_keeps_free_switching_by_default():
     assert 'role="tablist"' in output
     assert 'aria-label="Learning sections" hidden' not in output
     assert 'id="next-section"' not in output
+
+
+def test_renderer_exposes_accessible_reading_controls_in_both_languages():
+    path = make_path()
+    output = render_learning_path_html(path)
+    assert 'role="group" aria-label="Reading display"' in output
+    assert 'id="decrease-text"' in output
+    assert 'id="increase-text"' in output
+    assert 'id="spacing-toggle"' in output
+    assert 'Math.max(0.875, fontSize - 0.125)' in output
+    assert 'Math.min(1.5, fontSize + 0.125)' in output
+
+    path["learner_controls"]["language_preference"] = "bn"
+    bengali = render_learning_path_html(path)
+    assert 'aria-label="পাঠের প্রদর্শন"' in bengali
+    assert 'aria-label="লেখা বড় করুন"' in bengali

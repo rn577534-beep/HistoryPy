@@ -29,6 +29,8 @@ _BENGALI_UI = {
     "open_source": "উৎস খুলুন", "coordinates": "নথিভুক্ত স্থানাঙ্কের আনুমানিক চিত্র", "empty": "এই ডেটাসেটে সংযুক্ত কোনো নথি নেই।",
     "footer": "ঐতিহাসিক উপাদান এই ডেটাসেটে দেওয়া নথি ও প্রমাণের মধ্যে সীমাবদ্ধ। স্থানাঙ্কের চিত্রটি আনুমানিক বিন্যাস, ঐতিহাসিক সীমানার মানচিত্র নয়। কোনো কুইজ বা পরীক্ষা অন্তর্ভুক্ত নেই।",
     "previous": "আগের অংশ", "next": "পরের অংশ", "guided": "ধাপে ধাপে শেখা",
+    "reading": "পাঠের প্রদর্শন", "decrease": "লেখা ছোট করুন", "increase": "লেখা বড় করুন",
+    "spacing": "লাইন ফাঁক বাড়ান",
 }
 
 
@@ -255,7 +257,10 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     .sequence-controls button{border:1px solid #aeb9c5;border-radius:10px;padding:10px 16px;background:#fff;color:#18212b;cursor:pointer}
     .sequence-controls button:disabled{opacity:.45;cursor:not-allowed}
     .tab:focus-visible,a:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
-    .panel{min-height:260px}.panel[hidden]{display:none}
+    .panel{min-height:260px;font-size:var(--reading-size,1rem);line-height:var(--reading-leading,1.6)}.panel[hidden]{display:none}
+    .reading-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .reading-controls button{border:1px solid #aeb9c5;border-radius:10px;padding:8px 12px;background:#fff;color:#18212b;cursor:pointer}
+    .reading-controls output{min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
     li{margin:10px 0}h3{margin-top:24px}.lead{font-size:1.15rem}
     .timeline{list-style:none;position:relative;padding:8px 0 8px 28px;margin:20px 0}
     .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:#a9bac8}
@@ -286,6 +291,22 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
       const previous = document.getElementById('previous-section');
       const next = document.getElementById('next-section');
       const counter = document.getElementById('section-counter');
+      const readingMain = document.querySelector('main');
+      const decreaseText = document.getElementById('decrease-text');
+      const increaseText = document.getElementById('increase-text');
+      const spacingToggle = document.getElementById('spacing-toggle');
+      const readingSize = document.getElementById('reading-size');
+      let fontSize = 1;
+      let wideSpacing = false;
+      function updateReadingControls() {
+        readingMain.style.setProperty('--reading-size', fontSize.toFixed(3) + 'rem');
+        readingMain.style.setProperty('--reading-leading', wideSpacing ? '1.9' : '1.6');
+        if (readingSize) readingSize.textContent = Math.round(fontSize * 100) + '%';
+        if (spacingToggle) spacingToggle.setAttribute('aria-pressed', String(wideSpacing));
+      }
+      if (decreaseText) decreaseText.addEventListener('click', () => { fontSize = Math.max(0.875, fontSize - 0.125); updateReadingControls(); });
+      if (increaseText) increaseText.addEventListener('click', () => { fontSize = Math.min(1.5, fontSize + 0.125); updateReadingControls(); });
+      if (spacingToggle) spacingToggle.addEventListener('click', () => { wideSpacing = !wideSpacing; updateReadingControls(); });
       const guided = Boolean(previous && next);
       let activeIndex = Number(document.body.dataset.activeIndex || 0);
       function activate(index, focus) {
@@ -319,6 +340,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
           });
         });
       }
+      updateReadingControls();
       activate(activeIndex, false);
     })();
     """
@@ -327,6 +349,11 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{_e(heading)}</title><style>{styles}</style></head><body data-active-index="{active_index}"><main>'
         f'<header><h1>{_e(heading)}</h1><p>{_e(_ui(language, "intro", "Explore the story, chronology, places, and evidence at your own pace."))}</p></header>'
+        + f'<div class="reading-controls" role="group" aria-label="{_e(_ui(language, "reading", "Reading display"))}">'
+        + f'<button id="decrease-text" type="button" aria-label="{_e(_ui(language, "decrease", "Decrease text size"))}">A−</button>'
+        + '<output id="reading-size" aria-live="polite">100%</output>'
+        + f'<button id="increase-text" type="button" aria-label="{_e(_ui(language, "increase", "Increase text size"))}">A+</button>'
+        + f'<button id="spacing-toggle" type="button" aria-label="{_e(_ui(language, "spacing", "Increase line spacing"))}" aria-pressed="false">{_e(_ui(language, "spacing", "Line spacing"))}</button></div>'
         f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
         + (f'<div class="sequence-controls" aria-label="{_e(_ui(language, "guided", "Guided sequence"))}">'
            f'<button id="previous-section" type="button"{" disabled" if active_index == 0 else ""}>{_e(_ui(language, "previous", "Previous section"))}</button>'
