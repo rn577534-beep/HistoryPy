@@ -212,13 +212,13 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     })();
     """
     return (
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f'<!doctype html><html lang="{_e(html_language)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<html-lang-placeholder><title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
+        f'<title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
         f'<header><h1>{_e(heading)}</h1><p>Explore the story, chronology, places, and evidence at your own pace.</p></header>'
         f'<nav class="tabs" role="tablist" aria-label="Learning sections">{"".join(tabs)}</nav>'
         f'{"".join(panels)}'
         '<footer>Historical material is limited to the records and evidence supplied in the dataset. '
         'The coordinate view is schematic, not a historical boundary map. No quiz or test is included.</footer>'
         f'<script>{script}</script></main></body></html>'
-    ).replace("<html-lang-placeholder>", f'<html lang="{_e(html_language)}"><head>')
+    )
