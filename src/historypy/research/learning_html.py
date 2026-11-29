@@ -167,13 +167,12 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     recommended_start = controls.get("recommended_start", "story")
     if recommended_start not in _SECTION_IDS:
         recommended_start = "story"
-    active_index = _SECTION_IDS.index(recommended_start)
     language = controls.get("language_preference") or "en"
     html_language = "bn" if str(language).lower().startswith("bn") else "en"
     tabs, panels = [], []
-    for index, key in enumerate(_SECTION_IDS):
+    for index, key in enumerate(section_order):
         section = by_id[key]
-        active = index == active_index
+        active = key == recommended_start
         selected = "true" if active else "false"
         tabindex = "0" if active else "-1"
         hidden = "" if active else " hidden"
