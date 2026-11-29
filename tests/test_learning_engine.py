@@ -1,0 +1,63 @@
+"""Tests for the learner-controlled adaptive history learning engine."""
+
+import pytest
+
+from historypy import (
+    EvidenceLink, HistoricalClaim, HistoricalDataset, HistoricalDate,
+    HistoricalEvent, HistoricalPlace, LearningPreferences, SourceRecord,
+    create_learning_path,
+)
+
+
+def sample_dataset():
+    date = HistoricalDate(
+        earliest_year=1200, latest_year=1200, precision="year", calendar="gregorian"
+    )
+    source = SourceRecord("src", "Recorded source", "primary")
+    place = HistoricalPlace("place", "Recorded place", latitude=23.7, longitude=90.4)
+    claim = HistoricalClaim("claim", "A documented claim.", event_ids=("event",))
+    event = HistoricalEvent(
+        "event", "A historical event", date, summary="A sourced summary.",
+        notes="Recorded context.", place_ids=("place",), source_ids=("src",),
+    )
+    return HistoricalDataset(
+        sources=(source,), claims=(claim,), events=(event,), places=(place,),
+        evidence=(EvidenceLink("claim", "src", "supports", locator="page 2"),),
+    )
+
+
+def test_learning_path_contains_seven_sections_and_no_assessment():
+    path = create_learning_path(sample_dataset(), "event")
+    assert [card["id"] for card in path["learning_path"]] == [
+        "story", "mystery", "map", "timeline", "elsewhere", "storyboard", "evidence"
+    ]
+    assert sum(card["recommended_minutes"] for card in path["learning_path"]) == 23
+    assert path["assessment"]["available"] is False
+    assert path["assessment"]["locked"] is True
+    assert path["historical_integrity"]["facts_generated"] is False
+
+
+def test_preferences_change_recommended_start_without_changing_evidence():
+    dataset = sample_dataset()
+    story_first = create_learning_path(dataset, "event")
+    evidence_first = create_learning_path(
+        dataset, "event",
+        preferences=LearningPreferences(preferred_formats=("evidence", "story")),
+    )
+    assert story_first["learner_controls"]["recommended_start"] == "story"
+    assert evidence_first["learner_controls"]["recommended_start"] == "evidence"
+    assert story_first["learning_path"][-1]["content"] == evidence_first["learning_path"][-1]["content"]
+
+
+def test_memory_support_is_non_graded_revisiting_not_a_quiz():
+    path = create_learning_path(sample_dataset(), "event")
+    assert path["memory_support"]["review_schedule_days"] == [1, 3, 7, 14, 30]
+    assert "No quiz" in path["memory_support"]["note"]
+    assert path["assessment"]["locked"] is True
+
+
+def test_invalid_preferences_and_study_duration_are_rejected():
+    with pytest.raises(ValueError, match="Unsupported learning format"):
+        LearningPreferences(preferred_formats=("video-game",))
+    with pytest.raises(ValueError, match="between 7 and 180"):
+        create_learning_path(sample_dataset(), "event", study_minutes=5)
