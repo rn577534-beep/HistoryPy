@@ -61,3 +61,12 @@ asks to be tested. This release does not silently start or insert a test.
   Bengali (`bn` / `bn-BD`) or English; unsupported values fall back to English.
 - This language setting labels the interface document for assistive technology.
   It does not silently translate historical source text or dataset content.
+
+
+## Bengali learner interface
+
+The HTML renderer supports Bengali interface labels when the learner language is
+`bn` or begins with `bn-`. It localizes the seven navigation labels and the
+main interface headings while preserving dataset-authored historical text,
+quotations, source titles, and evidence notes verbatim. The document language
+is also set for assistive technologies. English remains the fallback.
