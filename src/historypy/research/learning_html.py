@@ -85,6 +85,61 @@ def _map_svg(places: list[dict[str, Any]], language: str = "en") -> str:
     )
 
 
+
+
+_BENGALI_STORYBOARD_STEPS = {
+    "Background": "পটভূমি",
+    "Event": "ঘটনা",
+    "People and places": "ব্যক্তি ও স্থান",
+    "Claims and evidence": "দাবি ও প্রমাণ",
+    "Consequences and open questions": "পরিণতি ও অমীমাংসিত প্রশ্ন",
+}
+
+
+def _render_timeline(entries: list[dict[str, Any]], language: str) -> str:
+    if not entries:
+        return _list(entries, lambda item: "", language)
+    rendered = []
+    for item in entries:
+        selected = bool(item.get("selected"))
+        selected_label = _ui(language, "selected", "Selected event")
+        marker = f'<span class="current">{_e(selected_label)}</span>' if selected else ""
+        rendered.append(
+            f'<li class="timeline-item{" selected" if selected else ""}">'
+            f'<time>{_e(item.get("date"))}</time>'
+            f'<div><strong>{_e(item.get("title"))}</strong>{marker}</div></li>'
+        )
+    return '<ol class="timeline">' + "".join(rendered) + "</ol>"
+
+
+def _render_storyboard(steps: list[dict[str, Any]], language: str) -> str:
+    if not steps:
+        return _list(steps, lambda item: "", language)
+    cards = []
+    for item in steps:
+        step = item.get("step", "Research note")
+        heading = _BENGALI_STORYBOARD_STEPS.get(step, step) if _is_bengali(language) else step
+        content = item.get("content")
+        if isinstance(content, list):
+            body = _list(content, lambda record: (
+                f'<strong>{_e(record.get("name", "Recorded record"))}</strong>'
+                + (f'<p>{_e(record.get("description"))}</p>' if record.get("description") else "")
+                + (f'<small>{_e(_ui(language, "coordinates", "Recorded coordinates"))}: '
+                   f'{_e(record.get("latitude"))}, {_e(record.get("longitude"))}</small>'
+                   if record.get("latitude") is not None and record.get("longitude") is not None else "")
+            ), language)
+        elif isinstance(content, dict):
+            claims = _list(content.get("claims", []), _e, language)
+            evidence_label = _ui(language, "evidence_links", "Evidence links")
+            body = f'{claims}<p class="note">{_e(evidence_label)}: {_e(content.get("evidence_links", 0))}</p>'
+        else:
+            body = f'<p>{_e(content)}</p>'
+        cards.append(
+            f'<article class="storyboard-step"><h3>{_e(heading)}</h3>{body}</article>'
+        )
+    return '<div class="storyboard">' + "".join(cards) + "</div>"
+
+
 def _render_section(section: dict[str, Any], language: str = "en") -> str:
     key = section["id"]
     data = section.get("content") or {}
@@ -112,10 +167,7 @@ def _render_section(section: dict[str, Any], language: str = "en") -> str:
         ), language)
         return f'{_map_svg(data.get("places", []), language)}{places}<p class="note">{_e(data.get("note"))}</p>'
     if key == "timeline":
-        entries = _list(data.get("entries", []), lambda item: (
-            f'<strong>{_e(item.get("date"))}</strong> — {_e(item.get("title"))}'
-            + (f' <span class="current">{_e(_ui(language, "selected", "Selected event"))}</span>' if item.get("selected") else "")
-        ), language)
+        entries = _render_timeline(data.get("entries", []), language)
         return f'{entries}<p class="note">{_e(_ui(language, "undated", "Undated records"))}: {_e(data.get("undated_count", 0))}</p>'
     if key == "elsewhere":
         events = _list(data.get("events", []), lambda item: (
@@ -126,9 +178,7 @@ def _render_section(section: dict[str, Any], language: str = "en") -> str:
         ), language)
         return f'{events}<p class="note">{_e(data.get("note"))}</p>'
     if key == "storyboard":
-        return _list(data, lambda item: (
-            f'<strong>{_e(item.get("step"))}</strong><p>{_e(item.get("content"))}</p>'
-        ), language)
+        return _render_storyboard(data, language)
     if key == "evidence":
         evidence = _list(data.get("items", []), lambda item: (
             f'<strong>{_e(item.get("claim"))}</strong>'
@@ -201,6 +251,15 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     .tab:focus-visible,a:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
     .panel{min-height:260px}.panel[hidden]{display:none}
     li{margin:10px 0}h3{margin-top:24px}.lead{font-size:1.15rem}
+    .timeline{list-style:none;position:relative;padding:8px 0 8px 28px;margin:20px 0}
+    .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:#a9bac8}
+    .timeline-item{position:relative;display:grid;grid-template-columns:minmax(110px, .35fr) 1fr;gap:14px;padding:12px 14px;border:1px solid #d9e0e7;border-radius:12px;margin:12px 0;background:#f9fbfc}
+    .timeline-item:before{content:"";position:absolute;left:-26px;top:20px;width:11px;height:11px;border-radius:50%;background:#426a87;border:2px solid white}
+    .timeline-item.selected{border-color:#426a87;background:#edf4f8}
+    .storyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+    .storyboard-step{border:1px solid #d9e0e7;border-radius:14px;padding:16px;background:#f9fbfc}
+    .storyboard-step h3{margin:0 0 10px}.storyboard-step ul{padding-left:20px}
+    .storyboard-step p{margin:8px 0}
     .note,.empty,small{color:#526171}.current{font-size:.85em;font-weight:700}
     .map-plot{width:100%;max-height:360px;background:#e9eef2;border-radius:14px}
     .map-plot circle{fill:#1f587d;stroke:white;stroke-width:2}
@@ -211,6 +270,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     @media(prefers-color-scheme:dark){body{background:#111820;color:#e7edf3}
       header,.panel{background:#1a2632;border-color:#344454}.tab{background:#1a2632;color:#e7edf3}
       .tab[aria-selected=true]{background:#315d80;color:white}.map-plot{background:#263746}
+      .timeline-item,.storyboard-step{background:#1d2c39;border-color:#344454}.timeline-item.selected{background:#263c4c}
       .map-plot text{fill:#e7edf3}.note,.empty,small,footer{color:#b7c4d0}}
     """
     script = """
