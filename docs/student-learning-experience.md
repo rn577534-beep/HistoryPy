@@ -135,3 +135,11 @@ The standalone HTML learner view includes accessible controls to increase or dec
 reading text size and toggle wider line spacing. These controls affect only the
 currently open document, use bounded size steps, and do not save or transmit learner
 preferences.
+
+
+## Print-friendly study notes
+
+The HTML view includes a print action and print stylesheet. Printing hides interactive
+navigation controls and expands all seven study sections so the learner can keep a
+paper copy or save a PDF through the browser's print dialog. Source text and recorded
+evidence remain unchanged; print output does not add inferred facts.
