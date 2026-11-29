@@ -118,11 +118,11 @@ def test_renderer_uses_sequential_controls_when_format_switching_is_disabled():
     path["learner_controls"]["allow_format_switching"] = False
     path["learner_controls"]["recommended_start"] = "map"
     output = render_learning_path_html(path)
-    assert 'aria-label="শেখার বিভাগসমূহ" hidden' in output
+    assert 'aria-label="Learning sections" hidden' in output
     assert 'id="previous-section"' in output
     assert 'id="next-section"' in output
     assert 'data-active-index="2"' in output
-    assert "পরের অংশ" in output
+    assert "Next section" in output
 
 
 def test_renderer_keeps_free_switching_by_default():

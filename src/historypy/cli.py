@@ -10,14 +10,14 @@ from pathlib import Path
 from historypy.io import load_dataset
 from historypy.research import (
     HistoricalResearchWorkflow,
+    LearningPreferences,
     ResearchQueryVariant,
     audit_citation_completeness,
     build_historical_dossier,
     build_multilingual_semantic_index,
+    create_learning_path,
     render_historical_dossier,
     render_integrated_research_report,
-    LearningPreferences,
-    create_learning_path,
     render_learning_path_html,
     run_retrieval_benchmark,
 )
