@@ -22,7 +22,6 @@ def test_bangladesh_1971_starter_dataset_is_valid_and_fully_linked():
     assert len(dataset.evidence) == 4
 
     source_ids = {source.id for source in dataset.sources}
-    claim_ids = {claim.id for claim in dataset.claims}
     for event in dataset.events:
         assert event.source_ids
         assert set(event.source_ids) <= source_ids
