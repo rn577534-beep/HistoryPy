@@ -161,6 +161,9 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     missing = set(_SECTION_IDS) - set(by_id)
     if missing:
         raise ValueError(f"learning_path is missing sections: {', '.join(sorted(missing))}")
+    section_order = [item["id"] for item in sections if isinstance(item, dict)]
+    if len(section_order) != len(_SECTION_IDS) or set(section_order) != set(_SECTION_IDS):
+        raise ValueError("learning_path must contain each of the seven sections exactly once")
 
     heading = title or path.get("title") or "Explore a historical event"
     controls = path.get("learner_controls") or {}
