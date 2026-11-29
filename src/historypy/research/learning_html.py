@@ -1,0 +1,215 @@
+"""Accessible, dependency-free HTML presentation for adaptive history learning paths."""
+
+from __future__ import annotations
+
+from html import escape
+from typing import Any
+from urllib.parse import urlparse
+
+
+_SECTION_IDS = ("story", "mystery", "map", "timeline", "elsewhere", "storyboard", "evidence")
+
+
+def _e(value: Any) -> str:
+    return escape("" if value is None else str(value), quote=True)
+
+
+def _list(values: list[Any], render) -> str:
+    if not values:
+        return '<p class="empty">No linked records are available in this dataset.</p>'
+    return "<ul>" + "".join(f"<li>{render(value)}</li>" for value in values) + "</ul>"
+
+
+def _safe_url(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    parsed = urlparse(value)
+    return value if parsed.scheme in {"http", "https"} and parsed.netloc else None
+
+
+def _map_svg(places: list[dict[str, Any]]) -> str:
+    located = [
+        place for place in places
+        if place.get("latitude") is not None and place.get("longitude") is not None
+    ]
+    if not located:
+        return '<p class="empty">No recorded coordinates are available to plot.</p>'
+    lats = [float(place["latitude"]) for place in located]
+    lons = [float(place["longitude"]) for place in located]
+    lat_span = max(max(lats) - min(lats), 0.000001)
+    lon_span = max(max(lons) - min(lons), 0.000001)
+    marks = []
+    for place in located:
+        x = 35 + (float(place["longitude"]) - min(lons)) / lon_span * 530
+        y = 25 + (max(lats) - float(place["latitude"])) / lat_span * 230
+        marks.append(
+            f'<g><title>{_e(place.get("name", "Recorded place"))}</title>'
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="7"></circle>'
+            f'<text x="{x + 11:.2f}" y="{y + 4:.2f}">{_e(place.get("name", ""))}</text></g>'
+        )
+    return (
+        '<svg class="map-plot" viewBox="0 0 600 300" role="img" '
+        'aria-label="Schematic plot of recorded place coordinates">'
+        '<rect x="0" y="0" width="600" height="300" rx="14"></rect>'
+        + "".join(marks) + "</svg>"
+    )
+
+
+def _render_section(section: dict[str, Any]) -> str:
+    key = section["id"]
+    data = section.get("content") or {}
+    if key == "story":
+        return (
+            f'<p class="lead">{_e(data.get("summary")) or "No summary has been recorded."}</p>'
+            f'<h3>Recorded context</h3><p>{_e(data.get("context")) or "No separate context note is recorded."}</p>'
+            f'<h3>Topics</h3>{_list(data.get("tags", []), _e)}'
+        )
+    if key == "mystery":
+        claims = _list(data.get("claims", []), lambda item: (
+            f'<strong>{_e(item.get("statement"))}</strong>'
+            + (f'<p>{_e(item.get("scope_note"))}</p>' if item.get("scope_note") else "")
+        ))
+        return (
+            f'<h3>Questions to explore</h3>{_list(data.get("prompts", []), _e)}'
+            f'<h3>Recorded claims</h3>{claims}'
+        )
+    if key == "map":
+        places = _list(data.get("places", []), lambda item: (
+            f'<strong>{_e(item.get("name"))}</strong>'
+            + (f'<p>{_e(item.get("description"))}</p>' if item.get("description") else "")
+            + (f'<small>Coordinates: {_e(item.get("latitude"))}, {_e(item.get("longitude"))}</small>'
+               if item.get("coordinates_available") else "<small>No coordinates recorded.</small>")
+        ))
+        return f'{_map_svg(data.get("places", []))}{places}<p class="note">{_e(data.get("note"))}</p>'
+    if key == "timeline":
+        entries = _list(data.get("entries", []), lambda item: (
+            f'<strong>{_e(item.get("date"))}</strong> — {_e(item.get("title"))}'
+            + (' <span class="current">Selected event</span>' if item.get("selected") else "")
+        ))
+        return f'{entries}<p class="note">Undated records: {_e(data.get("undated_count", 0))}</p>'
+    if key == "elsewhere":
+        events = _list(data.get("events", []), lambda item: (
+            f'<strong>{_e(item.get("date"))}: {_e(item.get("title"))}</strong>'
+            + (f'<p>{_e(item.get("summary"))}</p>' if item.get("summary") else "")
+            + (f'<small>Recorded places: {_e(", ".join(item.get("places", [])))}</small>'
+               if item.get("places") else "")
+        ))
+        return f'{events}<p class="note">{_e(data.get("note"))}</p>'
+    if key == "storyboard":
+        return _list(data, lambda item: (
+            f'<strong>{_e(item.get("step"))}</strong><p>{_e(item.get("content"))}</p>'
+        ))
+    if key == "evidence":
+        evidence = _list(data.get("items", []), lambda item: (
+            f'<strong>{_e(item.get("claim"))}</strong>'
+            f'<p>Evidence relation: {_e(item.get("relation"))}; source: {_e(item.get("source_title"))}</p>'
+            + (f'<p>Locator: {_e(item.get("locator"))}</p>' if item.get("locator") else "")
+            + (f'<blockquote>{_e(item.get("quotation"))}</blockquote>' if item.get("quotation") else "")
+            + (f'<p>{_e(item.get("interpretation_note"))}</p>' if item.get("interpretation_note") else "")
+        ))
+        sources = _list(data.get("sources", []), lambda item: (
+            f'<strong>{_e(item.get("title"))}</strong> ({_e(item.get("source_type"))})'
+            + (f' — {_e(item.get("language"))}' if item.get("language") else "")
+            + (f' — <a href="{_e(_safe_url(item.get("url")))}" rel="noopener noreferrer">Open source</a>'
+               if _safe_url(item.get("url")) else "")
+        ))
+        return (
+            f'<h3>Evidence links</h3>{evidence}<h3>Source catalogue</h3>{sources}'
+            f'<p class="note">{_e(data.get("note"))}</p>'
+        )
+    return '<p class="empty">This section is not available.</p>'
+
+
+def render_learning_path_html(path: dict[str, Any], *, title: str | None = None) -> str:
+    """Render a self-contained accessible HTML study experience."""
+    if not isinstance(path, dict):
+        raise TypeError("path must be a dictionary returned by create_learning_path")
+    sections = path.get("learning_path")
+    if not isinstance(sections, list):
+        raise ValueError("path must contain a learning_path list")
+    by_id = {item.get("id"): item for item in sections if isinstance(item, dict)}
+    missing = set(_SECTION_IDS) - set(by_id)
+    if missing:
+        raise ValueError(f"learning_path is missing sections: {', '.join(sorted(missing))}")
+
+    heading = title or path.get("title") or "Explore a historical event"
+    tabs, panels = [], []
+    for index, key in enumerate(_SECTION_IDS):
+        section = by_id[key]
+        active = index == 0
+        selected = "true" if active else "false"
+        tabindex = "0" if active else "-1"
+        hidden = "" if active else " hidden"
+        tabs.append(
+            f'<button class="tab" id="tab-{key}" role="tab" aria-controls="panel-{key}" '
+            f'aria-selected="{selected}" tabindex="{tabindex}">'
+            f'{_e(section.get("title", key.title()))}</button>'
+        )
+        panels.append(
+            f'<section class="panel" id="panel-{key}" role="tabpanel" '
+            f'aria-labelledby="tab-{key}"{hidden}>{_render_section(section)}</section>'
+        )
+
+    styles = """
+    :root{color-scheme:light dark;font-family:system-ui,sans-serif}
+    body{margin:0;background:#f4f6f8;color:#18212b;line-height:1.6}
+    main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,40px)}
+    header,.panel{background:white;border:1px solid #d9e0e7;border-radius:16px;padding:24px}
+    header{margin-bottom:18px}h1{line-height:1.2}h2{margin-top:0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .tab{border:1px solid #aeb9c5;border-radius:999px;padding:10px 14px;background:#fff;color:#18212b;cursor:pointer}
+    .tab[aria-selected=true]{background:#1f3a56;color:#fff;border-color:#1f3a56}
+    .tab:focus-visible,a:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
+    .panel{min-height:260px}.panel[hidden]{display:none}
+    li{margin:10px 0}h3{margin-top:24px}.lead{font-size:1.15rem}
+    .note,.empty,small{color:#526171}.current{font-size:.85em;font-weight:700}
+    .map-plot{width:100%;max-height:360px;background:#e9eef2;border-radius:14px}
+    .map-plot circle{fill:#1f587d;stroke:white;stroke-width:2}
+    .map-plot text{font-size:13px;fill:#172a3a}
+    blockquote{border-left:4px solid #71879a;margin:12px 0;padding-left:14px}
+    footer{margin-top:18px;color:#526171;font-size:.9rem}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    @media(prefers-color-scheme:dark){body{background:#111820;color:#e7edf3}
+      header,.panel{background:#1a2632;border-color:#344454}.tab{background:#1a2632;color:#e7edf3}
+      .tab[aria-selected=true]{background:#315d80;color:white}.map-plot{background:#263746}
+      .map-plot text{fill:#e7edf3}.note,.empty,small,footer{color:#b7c4d0}}
+    """
+    script = """
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      function activate(index, focus) {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        if (focus) tabs[index].focus();
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(index, false));
+        tab.addEventListener('keydown', event => {
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activate(next, true);
+        });
+      });
+    })();
+    """
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
+        f'<header><h1>{_e(heading)}</h1><p>Explore the story, chronology, places, and evidence at your own pace.</p></header>'
+        f'<nav class="tabs" role="tablist" aria-label="Learning sections">{"".join(tabs)}</nav>'
+        f'{"".join(panels)}'
+        '<footer>Historical material is limited to the records and evidence supplied in the dataset. '
+        'The coordinate view is schematic, not a historical boundary map. No quiz or test is included.</footer>'
+        f'<script>{script}</script></main></body></html>'
+    )
