@@ -37,7 +37,7 @@ class FailingProvider:
 def test_live_engine_searches_only_when_called_and_uses_runtime_query():
     provider = DynamicProvider("Archive", "Treaty archive record")
     engine = LiveHistoricalResearchEngine((provider,))
-    assert provider.queries == ()
+    assert provider.queries == []
 
     report = engine.search("treaty")
     assert provider.queries == ["treaty"]
