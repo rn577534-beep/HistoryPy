@@ -17,7 +17,13 @@ from historypy.integrations.aggregation import (
     find_duplicate_candidates,
     search_all,
 )
-from historypy.integrations.historical_apis import ExternalRecord
+from historypy.integrations.historical_apis import (
+    ExternalRecord,
+    InternetArchiveSearch,
+    LibraryOfCongressSearch,
+    MediaWikiSearch,
+    WikidataSearch,
+)
 from historypy.integrations.open_catalogs import (
     GDELTNewsSearch,
     GuardianNewsSearch,
@@ -123,7 +129,8 @@ def default_live_providers() -> tuple[SearchProvider, ...]:
         GutendexSearch(),
         GDELTNewsSearch(),
     ]
-    if __import__("os").getenv("GUARDIAN_API_KEY"):
+    import os
+    if os.getenv("GUARDIAN_API_KEY"):
         providers.append(GuardianNewsSearch())
     return tuple(providers)
 
