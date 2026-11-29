@@ -90,3 +90,13 @@ not invent intermediate dates. The storyboard is rendered as responsive cards:
 plain-text context remains text, recorded people/places become named records,
 and claim/evidence summaries remain structured lists and counts. Missing
 records remain visibly empty rather than being filled with imagined scenes.
+
+
+## Dated memory revisits
+
+`build_memory_review_schedule(study_date)` turns the optional 1/3/7/14/30-day
+review rhythm into explicit calendar dates and names the learning sections to
+revisit at each point. It accepts an ISO date or a Python date/datetime and
+returns data only; it does not send notifications, store learner data, ask quiz
+questions, score answers, or guarantee retention. The schedule is optional and
+non-graded.
