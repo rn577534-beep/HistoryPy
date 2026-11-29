@@ -70,3 +70,13 @@ The HTML renderer supports Bengali interface labels when the learner language is
 main interface headings while preserving dataset-authored historical text,
 quotations, source titles, and evidence notes verbatim. The document language
 is also set for assistive technologies. English remains the fallback.
+
+
+## Learner-selected study route
+
+The ordered `preferred_formats` preference defines the beginning of the
+learning route. Remaining sections are appended in the standard order, so a
+learner can choose an evidence-first, map-first, timeline-first, or other route
+without losing access to any of the seven sections. The HTML navigation follows
+that same route and opens on its first selected section. This changes
+presentation order only; it never changes evidence or historical conclusions.
