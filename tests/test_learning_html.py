@@ -94,3 +94,20 @@ def test_renderer_preserves_the_learner_selected_section_order():
     output = render_learning_path_html(path)
     assert output.index('id="tab-evidence"') < output.index('id="tab-timeline"')
     assert output.index('id="tab-timeline"') < output.index('id="tab-story"')
+
+
+def test_timeline_renders_as_a_visual_chronology():
+    output = render_learning_path_html(make_path())
+    assert '<ol class="timeline">' in output
+    assert 'class="timeline-item selected"' in output
+    assert "<time>1200 CE (gregorian)</time>" in output
+    assert "Recorded event" in output
+
+
+def test_storyboard_renders_nested_people_places_and_claims_as_cards():
+    output = render_learning_path_html(make_path())
+    assert '<div class="storyboard">' in output
+    assert "storyboard-step" in output
+    assert "Recorded place" in output
+    assert "Recorded claim." in output
+    assert "{'id':" not in output
