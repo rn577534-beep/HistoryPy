@@ -82,3 +82,15 @@ def test_bengali_interface_localizes_navigation_and_learning_labels():
     assert "প্রমাণের সংযোগ" in output
     assert "ইতিহাসের গল্প" in output
     assert "No quiz or test is included." not in output
+
+
+def test_renderer_preserves_the_learner_selected_section_order():
+    path = make_path()
+    path["learning_path"] = [
+        next(item for item in path["learning_path"] if item["id"] == key)
+        for key in ("evidence", "timeline", "story", "mystery", "map", "elsewhere", "storyboard")
+    ]
+    path["learner_controls"]["recommended_start"] = "evidence"
+    output = render_learning_path_html(path)
+    assert output.index('id="tab-evidence"') < output.index('id="tab-timeline"')
+    assert output.index('id="tab-timeline"') < output.index('id="tab-story"')
