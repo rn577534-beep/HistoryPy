@@ -35,7 +35,7 @@ def make_path():
 
 def test_renderer_outputs_accessible_seven_tab_interface_without_tests():
     output = render_learning_path_html(make_path())
-    assert output.count('role="tab"') == 7
+    assert output.count(' role="tab" ') == 7
     assert output.count('role="tabpanel"') == 7
     assert "aria-selected=" in output
     assert "Quiz" not in output
