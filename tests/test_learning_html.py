@@ -147,3 +147,17 @@ def test_renderer_exposes_accessible_reading_controls_in_both_languages():
     bengali = render_learning_path_html(path)
     assert 'aria-label="পাঠের প্রদর্শন"' in bengali
     assert 'aria-label="লেখা বড় করুন"' in bengali
+
+
+def test_renderer_supports_print_friendly_all_sections_export():
+    output = render_learning_path_html(make_path())
+    assert 'id="print-study"' in output
+    assert 'window.print()' in output
+    assert '@media print' in output
+    assert '.panel[hidden]{display:block!important}' in output
+    assert '.tabs,.sequence-controls,.reading-controls{display:none!important}' in output
+
+    path = make_path()
+    path["learner_controls"]["language_preference"] = "bn"
+    bengali = render_learning_path_html(path)
+    assert 'aria-label="পাঠ্য প্রিন্ট করুন"' in bengali
