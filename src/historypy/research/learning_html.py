@@ -365,7 +365,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         + f'<button id="increase-text" type="button" aria-label="{_e(_ui(language, "increase", "Increase text size"))}">A+</button>'
         + f'<button id="spacing-toggle" type="button" aria-label="{_e(_ui(language, "spacing", "Increase line spacing"))}" aria-pressed="false">{_e(_ui(language, "spacing", "Line spacing"))}</button>'
         + f'<button id="print-study" type="button" aria-label="{_e(_ui(language, "print", "Print study notes"))}">{_e(_ui(language, "print", "Print"))}</button></div>'
-        f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
+        + f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
         + (f'<div class="sequence-controls" aria-label="{_e(_ui(language, "guided", "Guided sequence"))}">'
            f'<button id="previous-section" type="button"{" disabled" if active_index == 0 else ""}>{_e(_ui(language, "previous", "Previous section"))}</button>'
            f'<span id="section-counter">{active_index + 1}/7</span>'
