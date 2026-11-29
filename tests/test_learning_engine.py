@@ -52,7 +52,11 @@ def test_preferences_change_recommended_start_without_changing_evidence():
     )
     assert story_first["learner_controls"]["recommended_start"] == "story"
     assert evidence_first["learner_controls"]["recommended_start"] == "evidence"
-    assert story_first["learning_path"][-1]["content"] == evidence_first["learning_path"][-1]["content"]
+    assert story_first["learning_path"][0]["id"] == "story"
+    assert evidence_first["learning_path"][0]["id"] == "evidence"
+    story_content = {card["id"]: card["content"] for card in story_first["learning_path"]}
+    evidence_content = {card["id"]: card["content"] for card in evidence_first["learning_path"]}
+    assert story_content == evidence_content
 
 
 def test_memory_support_is_non_graded_revisiting_not_a_quiz():
@@ -67,3 +71,15 @@ def test_invalid_preferences_and_study_duration_are_rejected():
         LearningPreferences(preferred_formats=("video-game",))
     with pytest.raises(ValueError, match="between 7 and 180"):
         create_learning_path(sample_dataset(), "event", study_minutes=5)
+
+
+def test_preferred_formats_define_the_learner_route_without_removing_sections():
+    path = create_learning_path(
+        sample_dataset(), "event",
+        preferences=LearningPreferences(preferred_formats=("map", "timeline", "story")),
+    )
+    assert [card["id"] for card in path["learning_path"]] == [
+        "map", "timeline", "story", "mystery", "elsewhere", "storyboard", "evidence"
+    ]
+    assert len(path["learning_path"]) == 7
+    assert path["learner_controls"]["recommended_start"] == "map"
