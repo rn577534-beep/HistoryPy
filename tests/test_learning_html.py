@@ -70,3 +70,15 @@ def test_renderer_uses_requested_document_language_and_safe_fallback():
     assert '<html lang="bn">' in render_learning_path_html(path)
     path["learner_controls"]["language_preference"] = "unsupported"
     assert '<html lang="en">' in render_learning_path_html(path)
+
+
+def test_bengali_interface_localizes_navigation_and_learning_labels():
+    path = make_path()
+    path["learner_controls"]["language_preference"] = "bn"
+    output = render_learning_path_html(path)
+    assert '<html lang="bn">' in output
+    assert "শেখার বিভাগসমূহ" in output
+    assert "নথিভুক্ত প্রেক্ষাপট" in output
+    assert "প্রমাণের সংযোগ" in output
+    assert "ইতিহাসের গল্প" in output
+    assert "No quiz or test is included." not in output
