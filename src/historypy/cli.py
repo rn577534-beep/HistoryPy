@@ -16,6 +16,9 @@ from historypy.research import (
     build_multilingual_semantic_index,
     render_historical_dossier,
     render_integrated_research_report,
+    LearningPreferences,
+    create_learning_path,
+    render_learning_path_html,
     run_retrieval_benchmark,
 )
 from historypy.research.visualization import (
@@ -56,6 +59,15 @@ def build_parser() -> argparse.ArgumentParser:
     dossier.add_argument("--exclude-indeterminate-dates", action="store_true")
     dossier.add_argument("--format", choices=("markdown", "json"), default="markdown")
     dossier.add_argument("--output", type=Path)
+
+    learn = subparsers.add_parser("learn", help="create a learner-controlled seven-part history study experience")
+    learn.add_argument("dataset", type=Path)
+    learn.add_argument("event_id", help="ID of the event to study")
+    learn.add_argument("--section", action="append", choices=("story", "mystery", "map", "timeline", "elsewhere", "storyboard", "evidence"), default=[], help="preferred section order; repeat to choose a route")
+    learn.add_argument("--language", choices=("bn", "en"), default="en")
+    learn.add_argument("--study-minutes", type=int, default=23)
+    learn.add_argument("--format", choices=("html", "json"), default="html")
+    learn.add_argument("--output", type=Path, help="output file; defaults to stdout")
 
     research = subparsers.add_parser("research", help="run integrated multilingual historical research")
     research.add_argument("dataset", type=Path)
@@ -110,6 +122,23 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps(asdict(dossier), ensure_ascii=False, indent=2, sort_keys=True)
                 if args.format == "json"
                 else render_historical_dossier(dossier)
+            )
+            _write_output(rendered, args.output)
+            return 0
+        if args.command == "learn":
+            preferences = LearningPreferences(
+                preferred_formats=tuple(args.section),
+                language=args.language,
+            )
+            path = create_learning_path(
+                dataset, args.event_id,
+                preferences=preferences,
+                study_minutes=args.study_minutes,
+            )
+            rendered = (
+                json.dumps(path, ensure_ascii=False, indent=2)
+                if args.format == "json"
+                else render_learning_path_html(path)
             )
             _write_output(rendered, args.output)
             return 0
