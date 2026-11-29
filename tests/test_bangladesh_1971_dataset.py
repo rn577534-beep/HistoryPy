@@ -1,5 +1,7 @@
 """Integrity and learning-view tests for the Bangladesh 1971 starter dataset."""
 
+# ruff: noqa: I001 - keep the compact public API imports readable
+
 from pathlib import Path
 
 from historypy import dataset_from_json, learning_experience_data
