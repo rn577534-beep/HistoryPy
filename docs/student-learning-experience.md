@@ -50,3 +50,23 @@ asks to be tested. This release does not silently start or insert a test.
 - The storyboard is a structured visual outline, not an automatically verified
   historical reconstruction.
 - Historical interpretations remain subject to source criticism and human review.
+
+
+## Learner preference behavior
+
+- The HTML view opens on the learner's valid `recommended_start` section rather
+  than always forcing the story tab. Invalid or missing values safely fall back
+  to the story.
+- The document language follows the declared learner language when it is
+  Bengali (`bn` / `bn-BD`) or English; unsupported values fall back to English.
+- This language setting labels the interface document for assistive technology.
+  It does not silently translate historical source text or dataset content.
+
+
+## Bengali learner interface
+
+The HTML renderer supports Bengali interface labels when the learner language is
+`bn` or begins with `bn-`. It localizes the seven navigation labels and the
+main interface headings while preserving dataset-authored historical text,
+quotations, source titles, and evidence notes verbatim. The document language
+is also set for assistive technologies. English remains the fallback.

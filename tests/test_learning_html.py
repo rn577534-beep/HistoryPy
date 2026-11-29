@@ -52,3 +52,33 @@ def test_renderer_escapes_dataset_text_and_rejects_unsafe_links():
 def test_renderer_requires_all_seven_sections():
     with pytest.raises(ValueError, match="missing sections"):
         render_learning_path_html({"learning_path": []})
+
+
+def test_renderer_opens_at_the_learner_recommended_section():
+    path = make_path()
+    path["learner_controls"]["recommended_start"] = "evidence"
+    output = render_learning_path_html(path)
+    evidence_tab = output.split('id="tab-evidence"', 1)[1].split(">", 1)[0]
+    story_tab = output.split('id="tab-story"', 1)[1].split(">", 1)[0]
+    assert 'aria-selected="true"' in evidence_tab
+    assert 'aria-selected="false"' in story_tab
+
+
+def test_renderer_uses_requested_document_language_and_safe_fallback():
+    path = make_path()
+    path["learner_controls"]["language_preference"] = "bn-BD"
+    assert '<html lang="bn">' in render_learning_path_html(path)
+    path["learner_controls"]["language_preference"] = "unsupported"
+    assert '<html lang="en">' in render_learning_path_html(path)
+
+
+def test_bengali_interface_localizes_navigation_and_learning_labels():
+    path = make_path()
+    path["learner_controls"]["language_preference"] = "bn"
+    output = render_learning_path_html(path)
+    assert '<html lang="bn">' in output
+    assert "শেখার বিভাগসমূহ" in output
+    assert "নথিভুক্ত প্রেক্ষাপট" in output
+    assert "প্রমাণের সংযোগ" in output
+    assert "ইতিহাসের গল্প" in output
+    assert "No quiz or test is included." not in output
