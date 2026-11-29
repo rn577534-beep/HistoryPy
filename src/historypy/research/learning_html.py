@@ -1,5 +1,7 @@
 """Accessible, dependency-free HTML presentation for adaptive history learning paths."""
 
+# ruff: noqa: I001 - keep standard-library import grouping stable
+
 from __future__ import annotations
 
 from html import escape
@@ -126,7 +128,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         raise TypeError("path must be a dictionary returned by create_learning_path")
     sections = path.get("learning_path")
     if not isinstance(sections, list):
-        raise ValueError("path must contain a learning_path list")
+        raise TypeError("path must contain a learning_path list")
     by_id = {item.get("id"): item for item in sections if isinstance(item, dict)}
     missing = set(_SECTION_IDS) - set(by_id)
     if missing:
