@@ -9,6 +9,7 @@ It does not generate historical facts, infer causation, or start assessments.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from historypy.core.dataset import HistoricalDataset
@@ -157,4 +158,70 @@ def create_learning_path(
                 "or independently establish historical truth."
             ),
         },
+    }
+
+
+_REVIEW_MATERIALS = (
+    ("story",),
+    ("timeline", "map"),
+    ("storyboard",),
+    ("mystery", "evidence"),
+    ("story", "timeline", "map", "storyboard", "evidence"),
+)
+
+
+def build_memory_review_schedule(
+    study_date: date | str,
+    *,
+    intervals_days: tuple[int, ...] = (1, 3, 7, 14, 30),
+) -> dict[str, Any]:
+    """Create optional dated revisits of study materials, never a quiz.
+
+    The study date is the learner's local calendar date in ISO format or a
+    Python date/datetime. Review dates are calendar-day offsets, not
+    notifications or guarantees of retention.
+    """
+    if isinstance(study_date, str):
+        try:
+            start = date.fromisoformat(study_date)
+        except ValueError as exc:
+            raise ValueError("study_date must be an ISO date (YYYY-MM-DD)") from exc
+    elif isinstance(study_date, datetime):
+        start = study_date.date()
+    elif isinstance(study_date, date):
+        start = study_date
+    else:
+        raise TypeError("study_date must be a date, datetime, or ISO date string")
+
+    try:
+        intervals = tuple(intervals_days)
+    except TypeError as exc:
+        raise TypeError("intervals_days must be an iterable of positive integers") from exc
+    if not intervals:
+        raise ValueError("intervals_days cannot be empty")
+    if any(not isinstance(day, int) or isinstance(day, bool) or day <= 0 for day in intervals):
+        raise ValueError("every review interval must be a positive integer")
+    if tuple(sorted(set(intervals))) != intervals:
+        raise ValueError("review intervals must be strictly increasing and unique")
+
+    reviews = []
+    for index, day in enumerate(intervals):
+        materials = _REVIEW_MATERIALS[min(index, len(_REVIEW_MATERIALS) - 1)]
+        reviews.append({
+            "day_after_study": day,
+            "due_date": (start + timedelta(days=day)).isoformat(),
+            "sections_to_revisit": list(materials),
+            "graded": False,
+            "activity": "Revisit the named learning materials; no questions or score are presented.",
+        })
+    return {
+        "study_date": start.isoformat(),
+        "reviews": reviews,
+        "optional": True,
+        "graded": False,
+        "retention_guaranteed": False,
+        "note": (
+            "These are optional reminders to revisit learning materials. "
+            "They do not assess the learner or guarantee memory retention."
+        ),
     }

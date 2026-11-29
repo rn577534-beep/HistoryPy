@@ -83,3 +83,30 @@ def test_preferred_formats_define_the_learner_route_without_removing_sections():
     ]
     assert len(path["learning_path"]) == 7
     assert path["learner_controls"]["recommended_start"] == "map"
+
+
+def test_memory_review_schedule_produces_dated_non_graded_revisits():
+    from datetime import date
+
+    from historypy import build_memory_review_schedule
+
+    plan = build_memory_review_schedule("2026-01-01")
+    assert [item["due_date"] for item in plan["reviews"]] == [
+        "2026-01-02", "2026-01-04", "2026-01-08", "2026-01-15", "2026-01-31"
+    ]
+    assert plan["reviews"][0]["sections_to_revisit"] == ["story"]
+    assert plan["reviews"][1]["sections_to_revisit"] == ["timeline", "map"]
+    assert all(item["graded"] is False for item in plan["reviews"])
+    assert plan["retention_guaranteed"] is False
+    assert build_memory_review_schedule(date(2026, 1, 1))["study_date"] == "2026-01-01"
+
+
+def test_memory_review_schedule_rejects_invalid_dates_and_intervals():
+    from historypy import build_memory_review_schedule
+
+    with pytest.raises(ValueError, match="ISO date"):
+        build_memory_review_schedule("not-a-date")
+    with pytest.raises(ValueError, match="strictly increasing"):
+        build_memory_review_schedule("2026-01-01", intervals_days=(7, 3))
+    with pytest.raises(ValueError, match="positive integer"):
+        build_memory_review_schedule("2026-01-01", intervals_days=(1, 0))
