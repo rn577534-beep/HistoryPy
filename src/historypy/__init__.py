@@ -211,6 +211,7 @@ from historypy.research import (
     render_visualization_html,
     learning_experience_data,
     LearningPreferences,
+    build_memory_review_schedule,
     create_learning_path,
     render_learning_path_html,
     run_retrieval_benchmark,
@@ -443,6 +444,7 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "WikidataSearch",
     "learning_experience_data",
     "LearningPreferences",
+    "build_memory_review_schedule",
     "create_learning_path",
     "render_learning_path_html",
 ]
