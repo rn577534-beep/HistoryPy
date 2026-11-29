@@ -11,14 +11,42 @@ from urllib.parse import urlparse
 
 _SECTION_IDS = ("story", "mystery", "map", "timeline", "elsewhere", "storyboard", "evidence")
 
+_BENGALI_TITLES = {
+    "story": "ইতিহাসের গল্প", "mystery": "ঐতিহাসিক রহস্য",
+    "map": "মানচিত্রে স্থান", "timeline": "সময়রেখা",
+    "elsewhere": "অন্যত্র কী ঘটেছিল?", "storyboard": "চিত্রভিত্তিক ধারাবিবরণী",
+    "evidence": "প্রমাণ অনুসন্ধান",
+}
+
+_BENGALI_UI = {
+    "intro": "গল্প, সময়, স্থান ও প্রমাণ নিজের গতিতে ঘুরে দেখুন।",
+    "nav": "শেখার বিভাগসমূহ", "context": "নথিভুক্ত প্রেক্ষাপট", "topics": "বিষয়সমূহ",
+    "questions": "অনুসন্ধানের প্রশ্ন", "claims": "নথিভুক্ত দাবি",
+    "coordinates": "নথিভুক্ত স্থানাঙ্ক", "no_coordinates": "কোনো স্থানাঙ্ক নথিভুক্ত নেই।",
+    "selected": "নির্বাচিত ঘটনা", "undated": "তারিখহীন নথি",
+    "evidence_links": "প্রমাণের সংযোগ", "sources": "উৎসের তালিকা",
+    "relation": "প্রমাণের সম্পর্ক", "source": "উৎস", "locator": "অবস্থান/পৃষ্ঠা",
+    "open_source": "উৎস খুলুন", "empty": "এই ডেটাসেটে সংযুক্ত কোনো নথি নেই।",
+    "footer": "ঐতিহাসিক উপাদান এই ডেটাসেটে দেওয়া নথি ও প্রমাণের মধ্যে সীমাবদ্ধ। স্থানাঙ্কের চিত্রটি আনুমানিক বিন্যাস, ঐতিহাসিক সীমানার মানচিত্র নয়। কোনো কুইজ বা পরীক্ষা অন্তর্ভুক্ত নেই।",
+}
+
+
+def _is_bengali(language: str) -> bool:
+    return str(language).lower().startswith("bn")
+
+
+def _ui(language: str, key: str, fallback: str) -> str:
+    return _BENGALI_UI.get(key, fallback) if _is_bengali(language) else fallback
+
+
 
 def _e(value: Any) -> str:
     return escape("" if value is None else str(value), quote=True)
 
 
-def _list(values: list[Any], render) -> str:
+def _list(values: list[Any], render, language: str = "en") -> str:
     if not values:
-        return '<p class="empty">No linked records are available in this dataset.</p>'
+        return f'<p class="empty">{_e(_ui(language, "empty", "No linked records are available in this dataset."))}</p>'
     return "<ul>" + "".join(f"<li>{render(value)}</li>" for value in values) + "</ul>"
 
 
@@ -57,14 +85,14 @@ def _map_svg(places: list[dict[str, Any]]) -> str:
     )
 
 
-def _render_section(section: dict[str, Any]) -> str:
+def _render_section(section: dict[str, Any], language: str = "en") -> str:
     key = section["id"]
     data = section.get("content") or {}
     if key == "story":
         return (
             f'<p class="lead">{_e(data.get("summary")) or "No summary has been recorded."}</p>'
-            f'<h3>Recorded context</h3><p>{_e(data.get("context")) or "No separate context note is recorded."}</p>'
-            f'<h3>Topics</h3>{_list(data.get("tags", []), _e)}'
+            f'<h3>{_e(_ui(language, "context", "Recorded context"))}</h3><p>{_e(data.get("context")) or "No separate context note is recorded."}</p>'
+            f'<h3>{_e(_ui(language, "topics", "Topics"))}</h3>{_list(data.get("tags", []), _e, language)}'
         )
     if key == "mystery":
         claims = _list(data.get("claims", []), lambda item: (
@@ -72,23 +100,23 @@ def _render_section(section: dict[str, Any]) -> str:
             + (f'<p>{_e(item.get("scope_note"))}</p>' if item.get("scope_note") else "")
         ))
         return (
-            f'<h3>Questions to explore</h3>{_list(data.get("prompts", []), _e)}'
-            f'<h3>Recorded claims</h3>{claims}'
+            f'<h3>{_e(_ui(language, "questions", "Questions to explore"))}</h3>{_list(data.get("prompts", []), _e, language)}'
+            f'<h3>{_e(_ui(language, "claims", "Recorded claims"))}</h3>{claims}'
         )
     if key == "map":
         places = _list(data.get("places", []), lambda item: (
             f'<strong>{_e(item.get("name"))}</strong>'
             + (f'<p>{_e(item.get("description"))}</p>' if item.get("description") else "")
             + (f'<small>Coordinates: {_e(item.get("latitude"))}, {_e(item.get("longitude"))}</small>'
-               if item.get("coordinates_available") else "<small>No coordinates recorded.</small>")
+               if item.get("coordinates_available") else f'<small>{_e(_ui(language, "no_coordinates", "No coordinates recorded."))}</small>')
         ))
         return f'{_map_svg(data.get("places", []))}{places}<p class="note">{_e(data.get("note"))}</p>'
     if key == "timeline":
         entries = _list(data.get("entries", []), lambda item: (
             f'<strong>{_e(item.get("date"))}</strong> — {_e(item.get("title"))}'
-            + (' <span class="current">Selected event</span>' if item.get("selected") else "")
+            + (f' <span class="current">{_e(_ui(language, "selected", "Selected event"))}</span>' if item.get("selected") else "")
         ))
-        return f'{entries}<p class="note">Undated records: {_e(data.get("undated_count", 0))}</p>'
+        return f'{entries}<p class="note">{_e(_ui(language, "undated", "Undated records"))}: {_e(data.get("undated_count", 0))}</p>'
     if key == "elsewhere":
         events = _list(data.get("events", []), lambda item: (
             f'<strong>{_e(item.get("date"))}: {_e(item.get("title"))}</strong>'
@@ -104,19 +132,19 @@ def _render_section(section: dict[str, Any]) -> str:
     if key == "evidence":
         evidence = _list(data.get("items", []), lambda item: (
             f'<strong>{_e(item.get("claim"))}</strong>'
-            f'<p>Evidence relation: {_e(item.get("relation"))}; source: {_e(item.get("source_title"))}</p>'
-            + (f'<p>Locator: {_e(item.get("locator"))}</p>' if item.get("locator") else "")
+            f'<p>{_e(_ui(language, "relation", "Evidence relation"))}: {_e(item.get("relation"))}; {_e(_ui(language, "source", "source"))}: {_e(item.get("source_title"))}</p>'
+            + (f'<p>{_e(_ui(language, "locator", "Locator"))}: {_e(item.get("locator"))}</p>' if item.get("locator") else "")
             + (f'<blockquote>{_e(item.get("quotation"))}</blockquote>' if item.get("quotation") else "")
             + (f'<p>{_e(item.get("interpretation_note"))}</p>' if item.get("interpretation_note") else "")
         ))
         sources = _list(data.get("sources", []), lambda item: (
             f'<strong>{_e(item.get("title"))}</strong> ({_e(item.get("source_type"))})'
             + (f' — {_e(item.get("language"))}' if item.get("language") else "")
-            + (f' — <a href="{_e(_safe_url(item.get("url")))}" rel="noopener noreferrer">Open source</a>'
+            + (f' — <a href="{_e(_safe_url(item.get("url")))}" rel="noopener noreferrer">{_e(_ui(language, "open_source", "Open source"))}</a>'
                if _safe_url(item.get("url")) else "")
         ))
         return (
-            f'<h3>Evidence links</h3>{evidence}<h3>Source catalogue</h3>{sources}'
+            f'<h3>{_e(_ui(language, "evidence_links", "Evidence links"))}</h3>{evidence}<h3>{_e(_ui(language, "sources", "Source catalogue"))}</h3>{sources}'
             f'<p class="note">{_e(data.get("note"))}</p>'
         )
     return '<p class="empty">This section is not available.</p>'
@@ -152,7 +180,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         tabs.append(
             f'<button class="tab" id="tab-{key}" role="tab" aria-controls="panel-{key}" '
             f'aria-selected="{selected}" tabindex="{tabindex}">'
-            f'{_e(section.get("title", key.title()))}</button>'
+            f'{_e(_BENGALI_TITLES[key] if _is_bengali(language) else section.get("title", key.title()))}</button>'
         )
         panels.append(
             f'<section class="panel" id="panel-{key}" role="tabpanel" '
@@ -215,10 +243,10 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         f'<!doctype html><html lang="{_e(html_language)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
-        f'<header><h1>{_e(heading)}</h1><p>Explore the story, chronology, places, and evidence at your own pace.</p></header>'
-        f'<nav class="tabs" role="tablist" aria-label="Learning sections">{"".join(tabs)}</nav>'
+        f'<header><h1>{_e(heading)}</h1><p>{_e(_ui(language, "intro", "Explore the story, chronology, places, and evidence at your own pace."))}</p></header>'
+        f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}">{"".join(tabs)}</nav>'
         f'{"".join(panels)}'
         '<footer>Historical material is limited to the records and evidence supplied in the dataset. '
-        'The coordinate view is schematic, not a historical boundary map. No quiz or test is included.</footer>'
+        f'{_e(_ui(language, "footer", "The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
         f'<script>{script}</script></main></body></html>'
     )
