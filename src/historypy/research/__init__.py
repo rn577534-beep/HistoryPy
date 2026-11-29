@@ -186,7 +186,15 @@ from historypy.research.learning_engine import (
     create_learning_path,
 )
 from historypy.research.learning_html import render_learning_path_html
-from historypy.research.live import (\n    LiveHistoricalResearchEngine,\n    LiveProviderFailure,\n    LiveQueryVariant,\n    LiveResearchReport,\n    LiveSourceCandidate,\n    default_live_providers,\n)\nfrom historypy.research.workflow import (
+from historypy.research.live import (
+    LiveHistoricalResearchEngine,
+    LiveProviderFailure,
+    LiveQueryVariant,
+    LiveResearchReport,
+    LiveSourceCandidate,
+    default_live_providers,
+)
+from historypy.research.workflow import (
     HistoricalResearchWorkflow,
     IntegratedResearchReport,
     QueryDiscovery,
