@@ -66,6 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     learn.add_argument("--section", action="append", choices=("story", "mystery", "map", "timeline", "elsewhere", "storyboard", "evidence"), default=[], help="preferred section order; repeat to choose a route")
     learn.add_argument("--language", choices=("bn", "en"), default="en")
     learn.add_argument("--study-minutes", type=int, default=23)
+    learn.add_argument("--guided", action="store_true", help="use sequential previous/next navigation instead of free section switching")
     learn.add_argument("--format", choices=("html", "json"), default="html")
     learn.add_argument("--output", type=Path, help="output file; defaults to stdout")
 
@@ -129,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
             preferences = LearningPreferences(
                 preferred_formats=tuple(args.section),
                 language=args.language,
+                allow_format_switching=not args.guided,
             )
             path = create_learning_path(
                 dataset, args.event_id,

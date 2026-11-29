@@ -116,3 +116,14 @@ available. Use `--format json` to export the structured learning path instead
 of HTML. The command does not fetch or invent historical facts; it renders the
 records already present in the dataset. Bengali interface labels do not
 translate source quotations or English dataset content.
+
+
+For a guided, sequential reading experience without direct section switching,
+add `--guided`:
+
+```bash
+historypy learn dataset.json EVENT_ID --language bn --guided --output study.html
+```
+
+The learner moves through the chosen route with Previous/Next controls. Without
+`--guided`, all seven section tabs remain directly selectable.

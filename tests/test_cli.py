@@ -161,3 +161,18 @@ def test_cli_learn_supports_json_and_rejects_missing_event(tmp_path):
     assert path["assessment"]["locked"] is True
 
     assert main(["learn", str(dataset_path), "missing-event"]) == 2
+
+
+def test_cli_learn_guided_mode_uses_previous_next_controls(tmp_path):
+    dataset_path = tmp_path / "dataset.json"
+    save_dataset(sample_dataset(), dataset_path)
+    output = tmp_path / "guided.html"
+
+    assert main([
+        "learn", str(dataset_path), "event-1",
+        "--language", "bn", "--guided", "--output", str(output),
+    ]) == 0
+    rendered = output.read_text(encoding="utf-8")
+    assert 'id="previous-section"' in rendered
+    assert 'id="next-section"' in rendered
+    assert 'aria-label="শেখার বিভাগসমূহ" hidden' in rendered

@@ -28,6 +28,7 @@ _BENGALI_UI = {
     "relation": "প্রমাণের সম্পর্ক", "source": "উৎস", "locator": "অবস্থান/পৃষ্ঠা",
     "open_source": "উৎস খুলুন", "coordinates": "নথিভুক্ত স্থানাঙ্কের আনুমানিক চিত্র", "empty": "এই ডেটাসেটে সংযুক্ত কোনো নথি নেই।",
     "footer": "ঐতিহাসিক উপাদান এই ডেটাসেটে দেওয়া নথি ও প্রমাণের মধ্যে সীমাবদ্ধ। স্থানাঙ্কের চিত্রটি আনুমানিক বিন্যাস, ঐতিহাসিক সীমানার মানচিত্র নয়। কোনো কুইজ বা পরীক্ষা অন্তর্ভুক্ত নেই।",
+    "previous": "আগের অংশ", "next": "পরের অংশ", "guided": "ধাপে ধাপে শেখা",
 }
 
 
@@ -220,6 +221,8 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     recommended_start = controls.get("recommended_start", "story")
     if recommended_start not in _SECTION_IDS:
         recommended_start = "story"
+    active_index = section_order.index(recommended_start)
+    guided = controls.get("allow_format_switching", True) is False
     language = controls.get("language_preference") or "en"
     html_language = "bn" if str(language).lower().startswith("bn") else "en"
     tabs, panels = [], []
@@ -248,6 +251,9 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
     .tab{border:1px solid #aeb9c5;border-radius:999px;padding:10px 14px;background:#fff;color:#18212b;cursor:pointer}
     .tab[aria-selected=true]{background:#1f3a56;color:#fff;border-color:#1f3a56}
+    .sequence-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+    .sequence-controls button{border:1px solid #aeb9c5;border-radius:10px;padding:10px 16px;background:#fff;color:#18212b;cursor:pointer}
+    .sequence-controls button:disabled{opacity:.45;cursor:not-allowed}
     .tab:focus-visible,a:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
     .panel{min-height:260px}.panel[hidden]{display:none}
     li{margin:10px 0}h3{margin-top:24px}.lead{font-size:1.15rem}
@@ -277,37 +283,56 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     (() => {
       const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
       const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      const previous = document.getElementById('previous-section');
+      const next = document.getElementById('next-section');
+      const counter = document.getElementById('section-counter');
+      const guided = Boolean(previous && next);
+      let activeIndex = Number(document.body.dataset.activeIndex || 0);
       function activate(index, focus) {
+        activeIndex = Math.max(0, Math.min(index, tabs.length - 1));
         tabs.forEach((tab, i) => {
-          const selected = i === index;
+          const selected = i === activeIndex;
           tab.setAttribute('aria-selected', String(selected));
           tab.tabIndex = selected ? 0 : -1;
           panels[i].hidden = !selected;
         });
-        if (focus) tabs[index].focus();
+        if (counter) counter.textContent = String(activeIndex + 1) + '/' + String(tabs.length);
+        if (previous) previous.disabled = activeIndex === 0;
+        if (next) next.disabled = activeIndex === tabs.length - 1;
+        if (focus && !guided) tabs[activeIndex].focus();
       }
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(index, false));
-        tab.addEventListener('keydown', event => {
-          let next = index;
-          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') next = 0;
-          else if (event.key === 'End') next = tabs.length - 1;
-          else return;
-          event.preventDefault();
-          activate(next, true);
+      if (guided) {
+        previous.addEventListener('click', () => activate(activeIndex - 1, false));
+        next.addEventListener('click', () => activate(activeIndex + 1, false));
+      } else {
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => activate(index, false));
+          tab.addEventListener('keydown', event => {
+            let target = index;
+            if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') target = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') target = 0;
+            else if (event.key === 'End') target = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            activate(target, true);
+          });
         });
-      });
+      }
+      activate(activeIndex, false);
     })();
     """
     return (
         f'<!doctype html><html lang="{_e(html_language)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
+        f'<title>{_e(heading)}</title><style>{styles}</style></head><body data-active-index="{active_index}"><main>'
         f'<header><h1>{_e(heading)}</h1><p>{_e(_ui(language, "intro", "Explore the story, chronology, places, and evidence at your own pace."))}</p></header>'
-        f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}">{"".join(tabs)}</nav>'
-        f'{"".join(panels)}'
-        f'<footer>{_e(_ui(language, "footer", "Historical material is limited to the records and evidence supplied in the dataset. The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
-        f'<script>{script}</script></main></body></html>'
+        f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
+        + (f'<div class="sequence-controls" aria-label="{_e(_ui(language, "guided", "Guided sequence"))}">'
+           f'<button id="previous-section" type="button"{" disabled" if active_index == 0 else ""}>{_e(_ui(language, "previous", "Previous section"))}</button>'
+           f'<span id="section-counter">{active_index + 1}/7</span>'
+           f'<button id="next-section" type="button"{" disabled" if active_index == 6 else ""}>{_e(_ui(language, "next", "Next section"))}</button></div>' if guided else "")
+        + f'{"".join(panels)}'
+        + f'<footer>{_e(_ui(language, "footer", "Historical material is limited to the records and evidence supplied in the dataset. The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
+        + f'<script>{script}</script></main></body></html>'
     )
