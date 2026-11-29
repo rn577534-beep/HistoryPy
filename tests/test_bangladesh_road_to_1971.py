@@ -1,5 +1,7 @@
 """Integrity tests for the 1947–1970 Bangladesh road-to-independence timeline."""
 
+# ruff: noqa: I001 - keep the compact public API import readable
+
 from pathlib import Path
 
 from historypy import dataset_from_json
