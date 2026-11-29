@@ -1,5 +1,7 @@
 """Adaptive, learner-controlled history study plans without hidden testing.
 
+# ruff: noqa: I001 - keep project import grouping consistent
+
 The engine organizes already-curated historical records into an engaging path.
 It does not generate historical facts, infer causation, or start assessments.
 """
