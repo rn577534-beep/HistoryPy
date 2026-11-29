@@ -1,0 +1,191 @@
+{
+  "schema": "historypy.dataset",
+  "schema_version": 1,
+  "metadata": {
+    "title": "বাংলাদেশ ১৯৭১: উৎস-নির্ভর প্রাথমিক শিক্ষণ ডেটাসেট",
+    "language": "bn",
+    "coverage": "1971-03-07/1971-12-16",
+    "status": "curated-starter-pilot",
+    "editorial_note": "এটি পূর্ণাঙ্গ ইতিহাস নয়; তিনটি নির্দিষ্ট নথি/রেকর্ড-সমর্থিত ঘটনার প্রাথমিক নমুনা। প্রতিটি সারাংশ উৎসের সীমার মধ্যে রাখা হয়েছে।",
+    "date_policy": "Gregorian calendar; dates copied from cited records. No missing dates or coordinates inferred.",
+    "evidence_policy": "Source metadata does not itself authenticate a claim. Evidence links identify the relevant source and locator; independent corroboration must be assessed separately.",
+    "license_note": "Metadata and short factual paraphrases are original project annotations. Linked source content remains subject to its own rights and terms."
+  },
+  "sources": [
+    {
+      "id": "src-unesco-march7-1971",
+      "title": "The Historic 7th March Speech of Bangabandhu Sheikh Mujibur Rahman",
+      "source_type": "tertiary",
+      "creator": "UNESCO Memory of the World",
+      "publisher": "UNESCO",
+      "url": "https://www.unesco.org/en/memory-world/historic-7th-march-speech-bangabandhu-sheikh-mujibur-rahman",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "notes": "UNESCO Memory of the World register entry. Describes the speech, its date, context, surviving audiovisual versions, and 2017 registration. Used as an institutional catalogue record, not as a substitute for the audiovisual primary record."
+    },
+    {
+      "id": "src-frus-dacca-dissent-1971-04-06",
+      "title": "Telegram From the Consulate General in Dacca to the Department of State, Document 19",
+      "source_type": "archival",
+      "creator": "United States Consulate General, Dacca",
+      "publisher": "U.S. Department of State, Office of the Historian",
+      "url": "https://history.state.gov/historicaldocuments/frus1969-76v11/d19",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "archive_reference": "Foreign Relations of the United States, 1969–1976, Volume XI, Document 19",
+      "notes": "Official published transcription of a telegram dated Dacca, April 6, 1971, 0730Z. The web edition identifies National Archives, RG 59, Central Files 1970–73, POL 1 PAK–US as its source."
+    },
+    {
+      "id": "src-cu-instrument-surrender-1971",
+      "title": "আত্মসমর্পণের ঐতিহাসিক দলিল",
+      "source_type": "archival",
+      "creator": "Jagjit Singh Aurora and Amir Abdullah Khan Niazi (signatories named in the reproduced document)",
+      "publisher": "চট্টগ্রাম বিশ্ববিদ্যালয় জাদুঘর",
+      "url": "https://museum.cu.ac.bd/wp-content/uploads/2024/11/Photographs-of-Liberation-War1.pdf",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "notes": "University museum-hosted reproduction of the Instrument of Surrender; the document image names the signatories and gives the date 16 December 1971. This is a reproduction, not the physical original."
+    },
+    {
+      "id": "src-prothomalo-instrument-surrender-1971",
+      "title": "Instrument of Surrender signed at Dacca at 16:31 hours (IST) on 16 Dec 1971",
+      "source_type": "secondary",
+      "creator": "চিরন্তন ১৯৭১",
+      "publisher": "প্রথম আলো",
+      "url": "https://1971.prothomalo.com/documents/india/instrument-of-surrender-signed-at-dacca-at-1631-hours-ist-on-16-dec-1971",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "shared_evidence_group_ids": ["surrender-instrument-1971"],
+      "notes": "A published reproduction/transcription of the same surrender instrument. It is grouped with the museum-hosted reproduction and must not be counted as independent evidence of the same document."
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-march7-speech-date",
+      "statement": "শেখ মুজিবুর রহমান ৭ মার্চ ১৯৭১ তারিখে ঐতিহাসিক ভাষণ দেন।",
+      "scope_note": "এই দাবি ভাষণের তারিখ ও বক্তাকে সীমাবদ্ধভাবে নথিবদ্ধ করে; ভাষণের রাজনৈতিক তাৎপর্যের পূর্ণ মূল্যায়ন নয়।",
+      "event_ids": ["event-march7-speech-1971"]
+    },
+    {
+      "id": "claim-dacca-dissent-telegram",
+      "statement": "ঢাকায় (তৎকালীন Dacca) মার্কিন কনস্যুলেটের কর্মকর্তারা ৬ এপ্রিল ১৯৭১ তারিখে পূর্ব পাকিস্তানের পরিস্থিতি নিয়ে মার্কিন নীতির বিরোধিতা জানিয়ে একটি টেলিগ্রাম পাঠান।",
+      "scope_note": "FRUS-এ প্রকাশিত Document 19-এর তারিখ, প্রেরক-প্রাপক শিরোনাম ও নথির বিষয়ের সারাংশ।",
+      "event_ids": ["event-dacca-dissent-telegram-1971"]
+    },
+    {
+      "id": "claim-surrender-date-signatories",
+      "statement": "১৬ ডিসেম্বর ১৯৭১ ঢাকায় পাকিস্তান ইস্টার্ন কমান্ডের আত্মসমর্পণ দলিলে জগজিৎ সিং অরোরা ও আমির আবদুল্লাহ খান নিয়াজীর নাম স্বাক্ষরকারী হিসেবে রয়েছে।",
+      "scope_note": "দলিলের তারিখ ও স্বাক্ষরকারী-পরিচয় সম্পর্কে দাবি; আত্মসমর্পণের পরিসর বা হতাহতের সংখ্যা সম্পর্কে কোনো দাবি নয়।",
+      "event_ids": ["event-instrument-surrender-1971"]
+    }
+  ],
+  "events": [
+    {
+      "id": "event-march7-speech-1971",
+      "title": "৭ মার্চের ভাষণ",
+      "date": {
+        "earliest": "1971-03-07",
+        "latest": "1971-03-07",
+        "precision": "day",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "শেখ মুজিবুর রহমান ৭ মার্চ ১৯৭১ তারিখে ভাষণ দেন। UNESCO-র Memory of the World নথিতে ভাষণটির অডিও ও অডিওভিজ্যুয়াল সংস্করণ টিকে থাকার কথা এবং ২০১৭ সালে আন্তর্জাতিক নিবন্ধনে অন্তর্ভুক্তির তথ্য রয়েছে।",
+      "place_ids": ["place-dhaka"],
+      "source_ids": ["src-unesco-march7-1971"],
+      "tags": ["বাংলাদেশ", "১৯৭১", "ভাষণ", "ডকুমেন্টারি হেরিটেজ"],
+      "notes": "UNESCO-র বিবরণে ভাষণের লিখিত স্ক্রিপ্ট ছিল না বলে উল্লেখ আছে; তাই এই ডেটাসেটে কোনো লিখিত মূল পাণ্ডুলিপি আছে বলে দাবি করা হচ্ছে না।"
+    },
+    {
+      "id": "event-dacca-dissent-telegram-1971",
+      "title": "ঢাকা থেকে মার্কিন নীতির বিরোধিতায় টেলিগ্রাম",
+      "date": {
+        "earliest": "1971-04-06",
+        "latest": "1971-04-06",
+        "precision": "day",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "যুক্তরাষ্ট্রের Office of the Historian-এ প্রকাশিত FRUS Document 19-এ Dacca থেকে Department of State-এ পাঠানো একটি টেলিগ্রাম রয়েছে। নথির বিষয় ছিল পূর্ব পাকিস্তানের পরিস্থিতি নিয়ে মার্কিন নীতির প্রতি ভিন্নমত।",
+      "place_ids": ["place-dhaka"],
+      "source_ids": ["src-frus-dacca-dissent-1971-04-06"],
+      "tags": ["বাংলাদেশ", "১৯৭১", "কূটনৈতিক নথি", "FRUS"],
+      "notes": "নথিতে সময় 0730Z দেওয়া আছে; ডেটাসেটে মূল নথির স্থানীয় সময় অনুমান করে যোগ করা হয়নি।"
+    },
+    {
+      "id": "event-instrument-surrender-1971",
+      "title": "আত্মসমর্পণের দলিলে স্বাক্ষর",
+      "date": {
+        "earliest": "1971-12-16",
+        "latest": "1971-12-16",
+        "precision": "day",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "১৬ ডিসেম্বর ১৯৭১ তারিখের Instrument of Surrender-এ পাকিস্তান ইস্টার্ন কমান্ডের আত্মসমর্পণের কথা রয়েছে। চট্টগ্রাম বিশ্ববিদ্যালয় জাদুঘরের নথি-প্রতিলিপিতে জগজিৎ সিং অরোরা ও আমির আবদুল্লাহ খান নিয়াজীর নাম ও স্বাক্ষরের তারিখ দেখা যায়।",
+      "place_ids": ["place-dhaka"],
+      "source_ids": ["src-cu-instrument-surrender-1971", "src-prothomalo-instrument-surrender-1971"],
+      "tags": ["বাংলাদেশ", "১৯৭১", "আত্মসমর্পণ", "প্রাথমিক দলিল"],
+      "notes": "প্রথম আলো ও বিশ্ববিদ্যালয় জাদুঘরের লিংক একই আত্মসমর্পণ দলিলের প্রতিলিপি/পুনরুৎপাদন; এগুলোকে দুটি স্বাধীন মূল দলিল হিসেবে গণনা করা যাবে না। প্রথম আলো পৃষ্ঠায় দলিলের শিরোনামে ১৬:৩১ IST সময় উল্লেখ আছে।"
+    }
+  ],
+  "people": [
+    {
+      "id": "person-sheikh-mujibur-rahman",
+      "name": "শেখ মুজিবুর রহমান",
+      "aliases": ["Sheikh Mujibur Rahman", "Bangabandhu Sheikh Mujibur Rahman"],
+      "description": "৭ মার্চ ১৯৭১-এর ভাষণের বক্তা; এই ডেটাসেটে পরিচয়টি UNESCO-র রেজিস্টার রেকর্ডের সঙ্গে যুক্ত।",
+      "source_ids": ["src-unesco-march7-1971"]
+    },
+    {
+      "id": "person-jagjit-singh-aurora",
+      "name": "জগজিৎ সিং অরোরা",
+      "aliases": ["Jagjit Singh Aurora"],
+      "description": "Instrument of Surrender-এ স্বাক্ষরকারী হিসেবে নাম উল্লেখিত।",
+      "source_ids": ["src-cu-instrument-surrender-1971"]
+    },
+    {
+      "id": "person-amir-abdullah-khan-niazi",
+      "name": "আমির আবদুল্লাহ খান নিয়াজী",
+      "aliases": ["Amir Abdullah Khan Niazi", "A. A. K. Niazi"],
+      "description": "Instrument of Surrender-এ স্বাক্ষরকারী হিসেবে নাম উল্লেখিত।",
+      "source_ids": ["src-cu-instrument-surrender-1971"]
+    }
+  ],
+  "places": [
+    {
+      "id": "place-dhaka",
+      "name": "ঢাকা",
+      "place_type": "city",
+      "aliases": ["Dacca", "Dhaka"],
+      "description": "নথিগুলোতে ব্যবহৃত Dhaka/Dacca নামের স্থান। এই প্রাথমিক ডেটাসেটে যাচাইকৃত নির্দিষ্ট স্থানাঙ্ক যোগ করা হয়নি।"
+    }
+  ],
+  "evidence": [
+    {
+      "claim_id": "claim-march7-speech-date",
+      "source_id": "src-unesco-march7-1971",
+      "relation": "supports",
+      "locator": "Main register entry: speech description and Registration Year"
+    },
+    {
+      "claim_id": "claim-dacca-dissent-telegram",
+      "source_id": "src-frus-dacca-dissent-1971-04-06",
+      "relation": "supports",
+      "locator": "Document 19 heading and paragraphs 1–2"
+    },
+    {
+      "claim_id": "claim-surrender-date-signatories",
+      "source_id": "src-cu-instrument-surrender-1971",
+      "relation": "supports",
+      "locator": "PDF: Instrument of Surrender image and signatories"
+    },
+    {
+      "claim_id": "claim-surrender-date-signatories",
+      "source_id": "src-prothomalo-instrument-surrender-1971",
+      "relation": "contextualizes",
+      "locator": "Document heading and reproduced Instrument of Surrender",
+      "interpretation_note": "Same underlying instrument reproduction; do not treat as independent corroboration."
+    }
+  ]
+}
