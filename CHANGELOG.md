@@ -31,6 +31,9 @@ All notable changes to HistoryPy are documented here. Versions follow PEP 440.
 ## [1.1.0] - Pending PyPI publication
 
 ### Added
+- Learner-controlled seven-section history study paths with Bengali/English interface labels, customizable section order, free or guided navigation, and standalone HTML/JSON CLI output.
+- Visual chronology timelines and structured storyboard cards for recorded people, places, claims, and evidence.
+- Optional dated, non-graded memory review schedules that revisit existing study materials without quizzes or retention guarantees.
 - Verified, citation-backed multilingual aliases can contribute to entity duplicate-review candidates, with alias provenance and ambiguity retained.
 - Retrieval benchmark API and CLI compare Trigram, BM25, optional Semantic, and Hybrid RRF on identical researcher-judged cases.
 - Held-out HistoriQA four-system benchmark workflow reports Recall@10, MRR@10, nDCG@10, latency distributions, bootstrap confidence intervals, and paired comparisons.
