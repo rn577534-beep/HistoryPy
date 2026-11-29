@@ -80,3 +80,13 @@ learner can choose an evidence-first, map-first, timeline-first, or other route
 without losing access to any of the seven sections. The HTML navigation follows
 that same route and opens on its first selected section. This changes
 presentation order only; it never changes evidence or historical conclusions.
+
+
+## Visual chronology and storyboard
+
+The HTML learner view renders the chronology as a vertical timeline with the
+selected event highlighted. It preserves the recorded date strings and does
+not invent intermediate dates. The storyboard is rendered as responsive cards:
+plain-text context remains text, recorded people/places become named records,
+and claim/evidence summaries remain structured lists and counts. Missing
+records remain visibly empty rather than being filled with imagined scenes.
