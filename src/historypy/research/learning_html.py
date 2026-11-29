@@ -30,7 +30,7 @@ _BENGALI_UI = {
     "footer": "ঐতিহাসিক উপাদান এই ডেটাসেটে দেওয়া নথি ও প্রমাণের মধ্যে সীমাবদ্ধ। স্থানাঙ্কের চিত্রটি আনুমানিক বিন্যাস, ঐতিহাসিক সীমানার মানচিত্র নয়। কোনো কুইজ বা পরীক্ষা অন্তর্ভুক্ত নেই।",
     "previous": "আগের অংশ", "next": "পরের অংশ", "guided": "ধাপে ধাপে শেখা",
     "reading": "পাঠের প্রদর্শন", "decrease": "লেখা ছোট করুন", "increase": "লেখা বড় করুন",
-    "spacing": "লাইন ফাঁক বাড়ান",
+    "spacing": "লাইন ফাঁক বাড়ান", "print": "পাঠ্য প্রিন্ট করুন",
 }
 
 
@@ -277,6 +277,14 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     .map-plot text{font-size:13px;fill:#172a3a}
     blockquote{border-left:4px solid #71879a;margin:12px 0;padding-left:14px}
     footer{margin-top:18px;color:#526171;font-size:.9rem}
+    @media print{
+      body{background:#fff;color:#111}main{max-width:none;padding:0}
+      header,.panel{background:#fff;border:0;border-radius:0;padding:12px 0}
+      .tabs,.sequence-controls,.reading-controls{display:none!important}
+      .panel[hidden]{display:block!important}.panel{min-height:0;break-inside:avoid;page-break-inside:avoid}
+      .timeline-item,.storyboard-step{background:#fff;border-color:#bbb;break-inside:avoid}
+      a{color:#111;text-decoration:underline}footer{color:#333}
+    }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
     @media(prefers-color-scheme:dark){body{background:#111820;color:#e7edf3}
       header,.panel{background:#1a2632;border-color:#344454}.tab{background:#1a2632;color:#e7edf3}
@@ -296,6 +304,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
       const increaseText = document.getElementById('increase-text');
       const spacingToggle = document.getElementById('spacing-toggle');
       const readingSize = document.getElementById('reading-size');
+      const printStudy = document.getElementById('print-study');
       let fontSize = 1;
       let wideSpacing = false;
       function updateReadingControls() {
@@ -307,6 +316,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
       if (decreaseText) decreaseText.addEventListener('click', () => { fontSize = Math.max(0.875, fontSize - 0.125); updateReadingControls(); });
       if (increaseText) increaseText.addEventListener('click', () => { fontSize = Math.min(1.5, fontSize + 0.125); updateReadingControls(); });
       if (spacingToggle) spacingToggle.addEventListener('click', () => { wideSpacing = !wideSpacing; updateReadingControls(); });
+      if (printStudy) printStudy.addEventListener('click', () => window.print());
       const guided = Boolean(previous && next);
       let activeIndex = Number(document.body.dataset.activeIndex || 0);
       function activate(index, focus) {
@@ -353,8 +363,9 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         + f'<button id="decrease-text" type="button" aria-label="{_e(_ui(language, "decrease", "Decrease text size"))}">A−</button>'
         + '<output id="reading-size" aria-live="polite">100%</output>'
         + f'<button id="increase-text" type="button" aria-label="{_e(_ui(language, "increase", "Increase text size"))}">A+</button>'
-        + f'<button id="spacing-toggle" type="button" aria-label="{_e(_ui(language, "spacing", "Increase line spacing"))}" aria-pressed="false">{_e(_ui(language, "spacing", "Line spacing"))}</button></div>'
-        f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
+        + f'<button id="spacing-toggle" type="button" aria-label="{_e(_ui(language, "spacing", "Increase line spacing"))}" aria-pressed="false">{_e(_ui(language, "spacing", "Line spacing"))}</button>'
+        + f'<button id="print-study" type="button" aria-label="{_e(_ui(language, "print", "Print study notes"))}">{_e(_ui(language, "print", "Print"))}</button></div>'
+        + f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
         + (f'<div class="sequence-controls" aria-label="{_e(_ui(language, "guided", "Guided sequence"))}">'
            f'<button id="previous-section" type="button"{" disabled" if active_index == 0 else ""}>{_e(_ui(language, "previous", "Previous section"))}</button>'
            f'<span id="section-counter">{active_index + 1}/7</span>'
