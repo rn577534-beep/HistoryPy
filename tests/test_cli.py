@@ -125,3 +125,39 @@ def test_cli_integrated_research_without_network(tmp_path):
     assert "Integrated historical research" in rendered
     assert "ঐতিহাসিক ঘটনা" in rendered
     assert "Historical dossier" in rendered
+
+
+def test_cli_learn_creates_bengali_html_in_selected_order(tmp_path):
+    dataset_path = tmp_path / "dataset.json"
+    save_dataset(sample_dataset(), dataset_path)
+    output = tmp_path / "learning.html"
+
+    assert main([
+        "learn", str(dataset_path), "event-1",
+        "--language", "bn",
+        "--section", "map",
+        "--section", "timeline",
+        "--output", str(output),
+    ]) == 0
+    rendered = output.read_text(encoding="utf-8")
+    assert '<html lang="bn">' in rendered
+    assert rendered.index('id="tab-map"') < rendered.index('id="tab-timeline"')
+    assert "মানচিত্রে স্থান" in rendered
+    assert "শেখার বিভাগসমূহ" in rendered
+    assert "কোনো কুইজ বা পরীক্ষা অন্তর্ভুক্ত নেই।" in rendered
+
+
+def test_cli_learn_supports_json_and_rejects_missing_event(tmp_path):
+    dataset_path = tmp_path / "dataset.json"
+    save_dataset(sample_dataset(), dataset_path)
+    output = tmp_path / "learning.json"
+
+    assert main([
+        "learn", str(dataset_path), "event-1",
+        "--format", "json", "--output", str(output),
+    ]) == 0
+    path = json.loads(output.read_text(encoding="utf-8"))
+    assert len(path["learning_path"]) == 7
+    assert path["assessment"]["locked"] is True
+
+    assert main(["learn", str(dataset_path), "missing-event"]) == 2
