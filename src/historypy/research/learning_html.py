@@ -351,7 +351,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         f'<header><h1>{_e(heading)}</h1><p>{_e(_ui(language, "intro", "Explore the story, chronology, places, and evidence at your own pace."))}</p></header>'
         + f'<div class="reading-controls" role="group" aria-label="{_e(_ui(language, "reading", "Reading display"))}">'
         + f'<button id="decrease-text" type="button" aria-label="{_e(_ui(language, "decrease", "Decrease text size"))}">A−</button>'
-        + f'<output id="reading-size" aria-live="polite">100%</output>'
+        + '<output id="reading-size" aria-live="polite">100%</output>'
         + f'<button id="increase-text" type="button" aria-label="{_e(_ui(language, "increase", "Increase text size"))}">A+</button>'
         + f'<button id="spacing-toggle" type="button" aria-label="{_e(_ui(language, "spacing", "Increase line spacing"))}" aria-pressed="false">{_e(_ui(language, "spacing", "Line spacing"))}</button></div>'
         f'<nav class="tabs" role="tablist" aria-label="{_e(_ui(language, "nav", "Learning sections"))}"{" hidden" if guided else ""}>{"".join(tabs)}</nav>'
