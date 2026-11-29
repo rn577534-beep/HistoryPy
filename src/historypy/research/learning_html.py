@@ -135,10 +135,17 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
         raise ValueError(f"learning_path is missing sections: {', '.join(sorted(missing))}")
 
     heading = title or path.get("title") or "Explore a historical event"
+    controls = path.get("learner_controls") or {}
+    recommended_start = controls.get("recommended_start", "story")
+    if recommended_start not in _SECTION_IDS:
+        recommended_start = "story"
+    active_index = _SECTION_IDS.index(recommended_start)
+    language = controls.get("language_preference") or "en"
+    html_language = "bn" if str(language).lower().startswith("bn") else "en"
     tabs, panels = [], []
     for index, key in enumerate(_SECTION_IDS):
         section = by_id[key]
-        active = index == 0
+        active = index == active_index
         selected = "true" if active else "false"
         tabindex = "0" if active else "-1"
         hidden = "" if active else " hidden"
@@ -207,11 +214,11 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
+        f'<html-lang-placeholder><title>{_e(heading)}</title><style>{styles}</style></head><body><main>'
         f'<header><h1>{_e(heading)}</h1><p>Explore the story, chronology, places, and evidence at your own pace.</p></header>'
         f'<nav class="tabs" role="tablist" aria-label="Learning sections">{"".join(tabs)}</nav>'
         f'{"".join(panels)}'
         '<footer>Historical material is limited to the records and evidence supplied in the dataset. '
         'The coordinate view is schematic, not a historical boundary map. No quiz or test is included.</footer>'
         f'<script>{script}</script></main></body></html>'
-    )
+    ).replace("<html-lang-placeholder>", f'<html lang="{_e(html_language)}"><head>')
