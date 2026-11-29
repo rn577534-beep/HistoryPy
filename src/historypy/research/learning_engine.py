@@ -79,13 +79,14 @@ def create_learning_path(
         "evidence": data["evidence"],
     }
 
-    # Keep the recommended narrative arc stable. Preferences determine the
-    # suggested opening, while every learner can switch sections at any time.
+    # Ordered preferences define the learner's route. Unspecified sections
+    # remain available afterward in the standard order.
     preferred = list(preferences.preferred_formats)
     recommended_start = preferred[0] if preferred else "story"
+    section_order = preferred + [key for key in _DEFAULT_ORDER if key not in preferred]
     cards = []
     base_total = sum(_CARD_META[key][2] for key in _DEFAULT_ORDER)
-    for key in _DEFAULT_ORDER:
+    for key in section_order:
         title, mode, weight, objective = _CARD_META[key]
         payload = section_data[key]
         has_content = bool(payload)
