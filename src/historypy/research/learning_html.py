@@ -251,6 +251,9 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
     .tab{border:1px solid #aeb9c5;border-radius:999px;padding:10px 14px;background:#fff;color:#18212b;cursor:pointer}
     .tab[aria-selected=true]{background:#1f3a56;color:#fff;border-color:#1f3a56}
+    .sequence-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+    .sequence-controls button{border:1px solid #aeb9c5;border-radius:10px;padding:10px 16px;background:#fff;color:#18212b;cursor:pointer}
+    .sequence-controls button:disabled{opacity:.45;cursor:not-allowed}
     .tab:focus-visible,a:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
     .panel{min-height:260px}.panel[hidden]{display:none}
     li{margin:10px 0}h3{margin-top:24px}.lead{font-size:1.15rem}
@@ -329,7 +332,7 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
            f'<button id="previous-section" type="button"{" disabled" if active_index == 0 else ""}>{_e(_ui(language, "previous", "Previous section"))}</button>'
            f'<span id="section-counter">{active_index + 1}/7</span>'
            f'<button id="next-section" type="button"{" disabled" if active_index == 6 else ""}>{_e(_ui(language, "next", "Next section"))}</button></div>' if guided else "")
-        f'{"".join(panels)}'
+        + f'{"".join(panels)}'
         f'<footer>{_e(_ui(language, "footer", "Historical material is limited to the records and evidence supplied in the dataset. The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
         f'<script>{script}</script></main></body></html>'
     )
