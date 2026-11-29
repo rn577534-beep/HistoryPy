@@ -111,3 +111,23 @@ def test_storyboard_renders_nested_people_places_and_claims_as_cards():
     assert "Recorded place" in output
     assert "Recorded claim." in output
     assert "{'id':" not in output
+
+
+def test_renderer_uses_sequential_controls_when_format_switching_is_disabled():
+    path = make_path()
+    path["learner_controls"]["allow_format_switching"] = False
+    path["learner_controls"]["recommended_start"] = "map"
+    output = render_learning_path_html(path)
+    assert 'aria-label="শেখার বিভাগসমূহ" hidden' in output
+    assert 'id="previous-section"' in output
+    assert 'id="next-section"' in output
+    assert 'data-active-index="2"' in output
+    assert "পরের অংশ" in output
+
+
+def test_renderer_keeps_free_switching_by_default():
+    path = make_path()
+    output = render_learning_path_html(path)
+    assert 'role="tablist"' in output
+    assert 'aria-label="Learning sections" hidden' not in output
+    assert 'id="next-section"' not in output
