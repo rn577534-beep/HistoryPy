@@ -10,10 +10,6 @@ from pathlib import Path
 from historypy.io import load_dataset
 from historypy.research import (
     HistoricalResearchWorkflow,
-    ResearchQueryVariant,
-    audit_citation_completeness,
-    build_historical_dossier,
-    build_multilingual_semantic_index,
     LearningPreferences,
     ResearchQueryVariant,
     audit_citation_completeness,
