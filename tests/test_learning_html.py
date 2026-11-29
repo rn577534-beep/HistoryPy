@@ -52,3 +52,21 @@ def test_renderer_escapes_dataset_text_and_rejects_unsafe_links():
 def test_renderer_requires_all_seven_sections():
     with pytest.raises(ValueError, match="missing sections"):
         render_learning_path_html({"learning_path": []})
+
+
+def test_renderer_opens_at_the_learner_recommended_section():
+    path = make_path()
+    path["learner_controls"]["recommended_start"] = "evidence"
+    output = render_learning_path_html(path)
+    evidence_tab = output.split('id="tab-evidence"', 1)[1].split(">", 1)[0]
+    story_tab = output.split('id="tab-story"', 1)[1].split(">", 1)[0]
+    assert 'aria-selected="true"' in evidence_tab
+    assert 'aria-selected="false"' in story_tab
+
+
+def test_renderer_uses_requested_document_language_and_safe_fallback():
+    path = make_path()
+    path["learner_controls"]["language_preference"] = "bn-BD"
+    assert '<html lang="bn">' in render_learning_path_html(path)
+    path["learner_controls"]["language_preference"] = "unsupported"
+    assert '<html lang="en">' in render_learning_path_html(path)
