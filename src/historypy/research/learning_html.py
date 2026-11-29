@@ -161,19 +161,21 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
     missing = set(_SECTION_IDS) - set(by_id)
     if missing:
         raise ValueError(f"learning_path is missing sections: {', '.join(sorted(missing))}")
+    section_order = [item["id"] for item in sections if isinstance(item, dict)]
+    if len(section_order) != len(_SECTION_IDS) or set(section_order) != set(_SECTION_IDS):
+        raise ValueError("learning_path must contain each of the seven sections exactly once")
 
     heading = title or path.get("title") or "Explore a historical event"
     controls = path.get("learner_controls") or {}
     recommended_start = controls.get("recommended_start", "story")
     if recommended_start not in _SECTION_IDS:
         recommended_start = "story"
-    active_index = _SECTION_IDS.index(recommended_start)
     language = controls.get("language_preference") or "en"
     html_language = "bn" if str(language).lower().startswith("bn") else "en"
     tabs, panels = [], []
-    for index, key in enumerate(_SECTION_IDS):
+    for index, key in enumerate(section_order):
         section = by_id[key]
-        active = index == active_index
+        active = key == recommended_start
         selected = "true" if active else "false"
         tabindex = "0" if active else "-1"
         hidden = "" if active else " hidden"
