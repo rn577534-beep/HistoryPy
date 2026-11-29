@@ -100,3 +100,19 @@ revisit at each point. It accepts an ISO date or a Python date/datetime and
 returns data only; it does not send notifications, store learner data, ask quiz
 questions, score answers, or guarantee retention. The schedule is optional and
 non-graded.
+
+
+## Command-line learner experience
+
+Generate a standalone HTML study experience from a dataset event:
+
+```bash
+historypy learn dataset.json EVENT_ID --language bn --output study.html
+```
+
+Choose a route by repeating `--section` in the preferred order, for example
+`--section map --section timeline --section story`. All seven sections remain
+available. Use `--format json` to export the structured learning path instead
+of HTML. The command does not fetch or invent historical facts; it renders the
+records already present in the dataset. Bengali interface labels do not
+translate source quotations or English dataset content.
