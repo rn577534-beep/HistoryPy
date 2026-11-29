@@ -1,0 +1,292 @@
+{
+  "schema": "historypy.dataset",
+  "schema_version": 1,
+  "metadata": {
+    "title": "বাংলাদেশের স্বাধীনতার পূর্বপট: ১৯৪৭–১৯৭০",
+    "language": "bn",
+    "coverage": "1947/1970",
+    "status": "curated-starter-pilot",
+    "editorial_note": "এটি ১৯৪৭–১৯৭০ সময়ের ছয়টি উৎস-সমর্থিত মাইলফলকের প্রাথমিক শিক্ষণ-টাইমলাইন; পূর্ণাঙ্গ ইতিহাস নয়।",
+    "date_policy": "Gregorian calendar. Year/month precision is retained where the cited source does not establish an exact day. No dates or coordinates inferred.",
+    "evidence_policy": "Each claim links to a source and locator. A source's existence does not by itself establish every interpretation; source scope and uncertainty are stated.",
+    "license_note": "Original Bengali summaries and metadata only. Linked source content remains subject to its own rights and terms."
+  },
+  "sources": [
+    {
+      "id": "src-ukna-bangladesh-education-pack",
+      "title": "The Independence of Bangladesh in 1971: education resource and source catalogue",
+      "source_type": "archival",
+      "creator": "The National Archives (UK)",
+      "publisher": "The National Archives (UK)",
+      "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/independence-of-bangladesh/",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "notes": "শিক্ষণ-উপকরণে ১৯৪৭ সালের বিভাজন মানচিত্র (MFQ 1/1145), ১৯৪৮ সালের রাষ্ট্রভাষা-সংক্রান্ত রিপোর্ট (DO 142/423), এবং ১৯৭০ সালের ঘূর্ণিঝড়-পরবর্তী প্রতিক্রিয়া-সংক্রান্ত রিপোর্ট (FCO 37/719)-এর বিবরণ/ক্যাটালগ আছে। এটি মূল নথির বিকল্প নয়; নথির রেফারেন্স শনাক্ত করতে ব্যবহৃত।"
+    },
+    {
+      "id": "src-banglapedia-six-point",
+      "title": "Six-Point Programme",
+      "source_type": "secondary",
+      "creator": "Banglapedia",
+      "publisher": "Asiatic Society of Bangladesh",
+      "url": "https://en.banglapedia.org/index.php?title=Ideas_and_Institutions",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "notes": "Banglapedia-র Ideas and Institutions নিবন্ধে Six-Point Programme-এর ৬ ফেব্রুয়ারি ১৯৬৬-এ লাহোরে উপস্থাপনের কথা আছে।"
+    },
+    {
+      "id": "src-muktijuddho-history",
+      "title": "From Partition to 1975: History 1947–1975",
+      "source_type": "secondary",
+      "creator": "Muktijuddho.org editorial project",
+      "publisher": "Muktijuddho.org",
+      "url": "https://muktijuddho.org/en/history/",
+      "accessed_on": "2026-11-29",
+      "language": "en",
+      "notes": "১৯৪৭–১৯৭৫ সময়ের অধ্যায়, কালপঞ্জি ও উৎস-সূচির পথনির্দেশক গৌণ গবেষণা-সংকলন; প্রতিটি দাবির ক্ষেত্রে নির্দিষ্ট উৎস-নোট আলাদাভাবে পরীক্ষা করা প্রয়োজন।"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-partition-1947",
+      "statement": "১৯৪৭ সালের ব্রিটিশ ভারতের বিভাজনের ফলে পূর্বাঞ্চলের বাংলা-অধ্যুষিত অংশ পাকিস্তানের পূর্বাংশ হিসেবে অন্তর্ভুক্ত হয়।",
+      "scope_note": "এখানে কেবল বিভাজনের বছর ও ভূরাজনৈতিক ফল নথিবদ্ধ; সীমানা-নির্ধারণের সব বিতর্ক আলোচিত নয়।",
+      "event_ids": [
+        "event-partition-1947"
+      ]
+    },
+    {
+      "id": "claim-language-question-1948",
+      "statement": "১৯৪৮ সালে পাকিস্তানের রাষ্ট্রভাষা-প্রশ্ন পূর্ব বাংলায় রাজনৈতিক বিরোধের গুরুত্বপূর্ণ বিষয়ে পরিণত হয়।",
+      "scope_note": "National Archives-এর DO 142/423 রিপোর্ট-রেফারেন্সের ক্যাটালগ/শিক্ষণ-ব্যাখ্যার সীমিত সারাংশ।",
+      "event_ids": [
+        "event-language-question-1948"
+      ]
+    },
+    {
+      "id": "claim-language-movement-1952",
+      "statement": "২১ ফেব্রুয়ারি ১৯৫২ ঢাকায় বাংলা রাষ্ট্রভাষার দাবিতে আন্দোলনের সময় পুলিশি গুলিবর্ষণের ঘটনা ঘটে।",
+      "scope_note": "তারিখ ও ঘটনাটির সংক্ষিপ্ত বর্ণনা; হতাহতের সংখ্যা এখানে নির্ধারণ করা হয়নি।",
+      "event_ids": [
+        "event-language-movement-1952"
+      ]
+    },
+    {
+      "id": "claim-six-points-1966",
+      "statement": "শেখ মুজিবুর রহমান ৬ ফেব্রুয়ারি ১৯৬৬ লাহোরে ছয় দফা কর্মসূচি উপস্থাপন করেন।",
+      "scope_note": "Banglapedia-র নিবন্ধে উল্লিখিত তারিখ ও স্থান; কর্মসূচির পূর্ণ পাঠ এখানে পুনরুৎপাদন করা হয়নি।",
+      "event_ids": [
+        "event-six-points-1966"
+      ]
+    },
+    {
+      "id": "claim-bhola-cyclone-1970",
+      "statement": "১৯৭০ সালের নভেম্বরে ভোলা ঘূর্ণিঝড় পূর্ব পাকিস্তানের উপকূলীয় অঞ্চলে ব্যাপক বিপর্যয় ঘটায়।",
+      "scope_note": "National Archives-এর FCO 37/719 নথি-রেফারেন্সের বিবরণ অনুসারে বছর ও মাস রাখা হয়েছে; এই ডেটাসেটে মৃত্যুর সংখ্যা দেওয়া হয়নি।",
+      "event_ids": [
+        "event-bhola-cyclone-1970"
+      ]
+    },
+    {
+      "id": "claim-general-election-1970",
+      "statement": "১৯৭০ সালে পাকিস্তানে সাধারণ নির্বাচন অনুষ্ঠিত হয়; নির্বাচনের ফল পূর্ব পাকিস্তানের রাজনৈতিক পরিস্থিতির কেন্দ্রীয় ঘটনা হয়ে ওঠে।",
+      "scope_note": "বছর-নির্ভুলতা বজায় রাখা হয়েছে; এই সারাংশে নির্দিষ্ট ভোটের দিন বা আসনসংখ্যা দাবি করা হয়নি।",
+      "event_ids": [
+        "event-general-election-1970"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "event-partition-1947",
+      "title": "ব্রিটিশ ভারতের বিভাজন",
+      "date": {
+        "earliest": "1947-01-01",
+        "latest": "1947-12-31",
+        "precision": "year",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "১৯৪৭ সালে ব্রিটিশ ভারতের বিভাজনের পর বাংলা ভূখণ্ডও বিভক্ত হয়। পূর্ব বাংলার অঞ্চল পাকিস্তানের পূর্বাংশে অন্তর্ভুক্ত হয়; পশ্চিমাংশ ভারতের অংশ হয়। এই বিভাজনের প্রশাসনিক ও মানবিক পরিণতি পরবর্তী রাজনীতিকে প্রভাবিত করে।",
+      "place_ids": [],
+      "source_ids": [
+        "src-ukna-bangladesh-education-pack"
+      ],
+      "tags": [
+        "বিভাজন",
+        "১৯৪৭",
+        "পূর্ব বাংলা",
+        "পাকিস্তান"
+      ],
+      "notes": "National Archives-এর শিক্ষণ-উপকরণে ১৯৪৮ সালের বিভাজন-মানচিত্রের ক্যাটালগ রেফারেন্স MFQ 1/1145 দেওয়া আছে। সুনির্দিষ্ট সীমানা-ঘোষণার দিন এই ইভেন্টে নির্ধারণ করা হয়নি।"
+    },
+    {
+      "id": "event-language-question-1948",
+      "title": "পাকিস্তানের রাষ্ট্রভাষা-প্রশ্ন",
+      "date": {
+        "earliest": "1948-01-01",
+        "latest": "1948-12-31",
+        "precision": "year",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "পাকিস্তানের রাষ্ট্রভাষা কী হবে—এই প্রশ্ন ১৯৪৮ সালে পূর্ব বাংলায় রাজনৈতিক বিতর্ক ও প্রতিবাদের বিষয় হয়ে ওঠে। বাংলা ভাষাভাষী সংখ্যাগরিষ্ঠ মানুষের ভাষাগত অধিকার নিয়ে আন্দোলনের ভিত্তি শক্ত হয়।",
+      "place_ids": [],
+      "source_ids": [
+        "src-ukna-bangladesh-education-pack"
+      ],
+      "tags": [
+        "ভাষা আন্দোলন",
+        "১৯৪৮",
+        "রাষ্ট্রভাষা",
+        "পূর্ব বাংলা"
+      ],
+      "notes": "National Archives-এর উপকরণে DO 142/423 রেফারেন্সের একটি ব্রিটিশ রিপোর্টের কথা আছে; এখানে নির্দিষ্ট বক্তৃতা বা সিদ্ধান্তের দিন দাবি করা হয়নি।"
+    },
+    {
+      "id": "event-language-movement-1952",
+      "title": "২১ ফেব্রুয়ারি: ভাষা আন্দোলনের ঐতিহাসিক দিন",
+      "date": {
+        "earliest": "1952-02-21",
+        "latest": "1952-02-21",
+        "precision": "day",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "বাংলাকে রাষ্ট্রভাষা করার দাবিতে ঢাকায় আন্দোলনের সময় ২১ ফেব্রুয়ারি ১৯৫২ পুলিশ গুলি চালায়। দিনটি ভাষার অধিকার, ছাত্র-আন্দোলন এবং বাঙালির রাজনৈতিক চেতনার ইতিহাসে গুরুত্বপূর্ণ হয়ে ওঠে।",
+      "place_ids": [],
+      "source_ids": [
+        "src-muktijuddho-history"
+      ],
+      "tags": [
+        "ভাষা আন্দোলন",
+        "২১ ফেব্রুয়ারি",
+        "১৯৫২",
+        "ঢাকা"
+      ],
+      "notes": "এই পাইলটে নির্দিষ্ট হতাহতের সংখ্যা যোগ করা হয়নি; ভিন্ন উৎসের তালিকা ও গণনাপদ্ধতি যাচাই করে পরে যুক্ত করা উচিত।"
+    },
+    {
+      "id": "event-six-points-1966",
+      "title": "ছয় দফা কর্মসূচি",
+      "date": {
+        "earliest": "1966-02-06",
+        "latest": "1966-02-06",
+        "precision": "day",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "৬ ফেব্রুয়ারি ১৯৬৬ লাহোরে শেখ মুজিবুর রহমান ছয় দফা কর্মসূচি উপস্থাপন করেন। কর্মসূচিটি পাকিস্তানের রাষ্ট্রকাঠামোর মধ্যে পূর্ব পাকিস্তানের স্বায়ত্তশাসনের দাবিকে সুসংগঠিত রাজনৈতিক রূপ দেয়।",
+      "place_ids": [],
+      "source_ids": [
+        "src-banglapedia-six-point"
+      ],
+      "tags": [
+        "ছয় দফা",
+        "১৯৬৬",
+        "স্বায়ত্তশাসন",
+        "শেখ মুজিবুর রহমান"
+      ],
+      "notes": "এখানে কর্মসূচির পূর্ণ পাঠ বা সব রাজনৈতিক প্রতিক্রিয়া অন্তর্ভুক্ত নয়।"
+    },
+    {
+      "id": "event-bhola-cyclone-1970",
+      "title": "ভোলা ঘূর্ণিঝড়",
+      "date": {
+        "earliest": "1970-11-01",
+        "latest": "1970-11-30",
+        "precision": "month",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "১৯৭০ সালের নভেম্বরে ভোলা ঘূর্ণিঝড় পূর্ব পাকিস্তানের উপকূলীয় অঞ্চলে ভয়াবহ ক্ষয়ক্ষতি ঘটায়। দুর্যোগ-পরবর্তী ত্রাণ ও প্রশাসনিক প্রতিক্রিয়া নিয়ে অসন্তোষ রাজনৈতিক সংকটের প্রেক্ষাপটের অংশ হয়ে ওঠে।",
+      "place_ids": [],
+      "source_ids": [
+        "src-ukna-bangladesh-education-pack"
+      ],
+      "tags": [
+        "ভোলা ঘূর্ণিঝড়",
+        "১৯৭০",
+        "দুর্যোগ",
+        "পূর্ব পাকিস্তান"
+      ],
+      "notes": "National Archives-এর FCO 37/719 রিপোর্ট-রেফারেন্স ব্যবহৃত। মৃত্যুর সংখ্যা ও ত্রাণের পরিমাণ এই ডেটাসেটে যোগ করা হয়নি।"
+    },
+    {
+      "id": "event-general-election-1970",
+      "title": "পাকিস্তানের সাধারণ নির্বাচন",
+      "date": {
+        "earliest": "1970-01-01",
+        "latest": "1970-12-31",
+        "precision": "year",
+        "calendar": "gregorian",
+        "circa": false
+      },
+      "summary": "১৯৭০ সালের সাধারণ নির্বাচন পাকিস্তানের রাজনৈতিক ইতিহাসে একটি মোড়-ফেরানো ঘটনা। নির্বাচনের ফল, ক্ষমতা হস্তান্তর নিয়ে বিরোধ এবং পূর্ব পাকিস্তানের প্রতিনিধিত্বের প্রশ্ন পরবর্তী সংকটের কেন্দ্রে আসে।",
+      "place_ids": [],
+      "source_ids": [
+        "src-muktijuddho-history"
+      ],
+      "tags": [
+        "সাধারণ নির্বাচন",
+        "১৯৭০",
+        "পূর্ব পাকিস্তান",
+        "রাজনীতি"
+      ],
+      "notes": "এখানে নির্দিষ্ট ভোটের দিন, আসনসংখ্যা বা ফলাফলের বিস্তারিত দেওয়া হয়নি; সেগুলো পৃথক সরকারি নির্বাচনী নথি দিয়ে যাচাই করে যোগ করতে হবে।"
+    }
+  ],
+  "people": [
+    {
+      "id": "person-sheikh-mujibur-rahman",
+      "name": "শেখ মুজিবুর রহমান",
+      "aliases": [
+        "Sheikh Mujibur Rahman",
+        "Bangabandhu Sheikh Mujibur Rahman"
+      ],
+      "description": "ছয় দফা কর্মসূচি উপস্থাপনকারী রাজনৈতিক নেতা।",
+      "source_ids": [
+        "src-banglapedia-six-point"
+      ]
+    }
+  ],
+  "places": [],
+  "evidence": [
+    {
+      "claim_id": "claim-partition-1947",
+      "source_id": "src-ukna-bangladesh-education-pack",
+      "relation": "supports",
+      "locator": "Source 1: Map showing partition of British India, catalogue reference MFQ 1/1145"
+    },
+    {
+      "claim_id": "claim-language-question-1948",
+      "source_id": "src-ukna-bangladesh-education-pack",
+      "relation": "supports",
+      "locator": "Source 2: Report confirming the state language of Pakistan, catalogue reference DO 142/423"
+    },
+    {
+      "claim_id": "claim-language-movement-1952",
+      "source_id": "src-muktijuddho-history",
+      "relation": "supports",
+      "locator": "Part 1: Partition to the Language Movement, 1947–1952"
+    },
+    {
+      "claim_id": "claim-six-points-1966",
+      "source_id": "src-banglapedia-six-point",
+      "relation": "supports",
+      "locator": "Ideas and Institutions entry, Six-Point Programme section"
+    },
+    {
+      "claim_id": "claim-bhola-cyclone-1970",
+      "source_id": "src-ukna-bangladesh-education-pack",
+      "relation": "supports",
+      "locator": "Source 3: Letter on the response to cyclone Bhola, catalogue reference FCO 37/719"
+    },
+    {
+      "claim_id": "claim-general-election-1970",
+      "source_id": "src-muktijuddho-history",
+      "relation": "supports",
+      "locator": "Part 3: Election and the Liberation War, 1970–1971"
+    }
+  ]
+}
