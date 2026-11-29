@@ -3,8 +3,14 @@
 import pytest
 
 from historypy import (
-    EvidenceLink, HistoricalClaim, HistoricalDataset, HistoricalDate,
-    HistoricalEvent, HistoricalPlace, LearningPreferences, SourceRecord,
+    EvidenceLink,
+    HistoricalClaim,
+    HistoricalDataset,
+    HistoricalDate,
+    HistoricalEvent,
+    HistoricalPlace,
+    LearningPreferences,
+    SourceRecord,
     create_learning_path,
 )
 
