@@ -333,6 +333,6 @@ def render_learning_path_html(path: dict[str, Any], *, title: str | None = None)
            f'<span id="section-counter">{active_index + 1}/7</span>'
            f'<button id="next-section" type="button"{" disabled" if active_index == 6 else ""}>{_e(_ui(language, "next", "Next section"))}</button></div>' if guided else "")
         + f'{"".join(panels)}'
-        f'<footer>{_e(_ui(language, "footer", "Historical material is limited to the records and evidence supplied in the dataset. The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
-        f'<script>{script}</script></main></body></html>'
+        + f'<footer>'{_e(_ui(language, "footer", "Historical material is limited to the records and evidence supplied in the dataset. The coordinate view is schematic, not a historical boundary map. No quiz or test is included."))}</footer>'
+        + f'<script>{script}</script></main></body></html>'
     )
