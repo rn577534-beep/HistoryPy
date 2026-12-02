@@ -1,4 +1,13 @@
-from benchmarks.benchmark_live_multihop import canonical_url, score_candidates
+import importlib.util
+from pathlib import Path
+
+_MODULE_PATH = Path(__file__).parents[1] / "benchmarks" / "benchmark_live_multihop.py"
+_SPEC = importlib.util.spec_from_file_location("historypy_live_multihop_benchmark", _MODULE_PATH)
+_MODULE = importlib.util.module_from_spec(_SPEC)
+assert _SPEC is not None and _SPEC.loader is not None
+_SPEC.loader.exec_module(_MODULE)
+canonical_url = _MODULE.canonical_url
+score_candidates = _MODULE.score_candidates
 
 
 def test_url_normalization_removes_fragment_and_trailing_slash_only():
