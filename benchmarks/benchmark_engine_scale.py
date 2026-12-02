@@ -24,7 +24,7 @@ from historypy import (
 
 
 def build_dataset(count):
-    people=(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
+    people=tuple(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
         occupations=("merchant","scholar") if i%997==0 else ("administrator",),
         description=f"ArchiveProbe {'Bengal' if i%991==0 else 'Europe'} {'RareMarker' if i%997==0 else 'ordinary'} period-{i%40} region-{i%25} record-{i:09d}") for i in range(count))
     data=HistoricalDataset(people=people); data.require_valid(); return data
