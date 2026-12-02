@@ -21,7 +21,7 @@ source identifiers before running. Do not copy the illustrative URL/ID as data.
 - `gold_source_ids`: provider-specific identifiers in `Provider name:external_id`
   form, independently judged relevant.
 - `language`: optional language label used only for reporting.
-- Each row needs at least one non-empty gold field.
+- Each row needs at least one non-empty gold field. Count each underlying source once: use its URL or its provider ID, not both, or Recall@k would double-count that source.
 
 ## Run against live providers
 
