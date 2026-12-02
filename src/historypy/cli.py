@@ -141,13 +141,30 @@ def main(argv: list[str] | None = None) -> int:
                 )
             lines = ["# Live research: " + report.question, ""]
             if args.multi_hop:
-                lines.extend(["Hops: " + str(report.hop_count) + " | hops with results: " + ", ".join(str(value) for value in report.hops_with_results), ""])
+                lines.extend([
+                    "Hops: " + str(report.hop_count) + " | hops with results: "
+                    + ", ".join(str(value) for value in report.hops_with_results),
+                    "",
+                ])
                 for hop in report.hops:
                     lines.extend(["## Hop " + str(hop.hop_index) + ": " + hop.query, "Candidates: " + str(len(hop.candidates)), ""])
-            lines.extend(["Candidates: " + str(len(report.candidates)) + " | provider failures: " + str(len(report.failures)), ""])
+            lines.extend([
+                "Candidates: " + str(len(report.candidates))
+                + " | provider failures: " + str(len(report.failures)),
+                "",
+            ])
             for index, candidate in enumerate(report.candidates, 1):
                 record = candidate.record
-                lines.extend(["## " + str(index) + ". " + record.title, "- Provider: " + record.provider, "- URL: " + str(record.url), "- Retrieval relevance (not truth): " + format(candidate.relevance_score, ".3f"), "- Matched terms: " + ", ".join(candidate.matched_terms), "- Description: " + (record.description or "No description"), ""])
+                lines.extend([
+                    "## " + str(index) + ". " + record.title,
+                    "- Provider: " + record.provider,
+                    "- URL: " + str(record.url),
+                    "- Retrieval relevance (not truth): "
+                    + format(candidate.relevance_score, ".3f"),
+                    "- Matched terms: " + ", ".join(candidate.matched_terms),
+                    "- Description: " + (record.description or "No description"),
+                    "",
+                ])
             if args.inspect_top:
                 reader = SourceDocumentReader()
                 inspected = set()
