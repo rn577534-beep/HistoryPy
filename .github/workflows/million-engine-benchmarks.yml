@@ -1,0 +1,83 @@
+name: Million-record engine benchmarks
+on:
+  workflow_dispatch:
+    inputs:
+      records:
+        description: Synthetic records per engine
+        required: true
+        type: choice
+        options: ["1000000", "100000"]
+        default: "1000000"
+permissions:
+  contents: read
+concurrency:
+  group: historypy-million-engine-benchmarks
+  cancel-in-progress: false
+jobs:
+  retrieval:
+    name: ${{ matrix.engine }} engine / ${{ inputs.records }} records
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        engine: [linear, trigram, bm25, hybrid]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Run isolated retrieval benchmark
+        run: |
+          python benchmarks/benchmark_engine_scale.py --records ${{ inputs.records }} --engine ${{ matrix.engine }} --repeat 7 --limit 100 > engine-${{ matrix.engine }}.json
+          cat engine-${{ matrix.engine }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-${{ matrix.engine }}-${{ inputs.records }}
+          path: engine-${{ matrix.engine }}.json
+          if-no-files-found: error
+  sqlite:
+    name: SQLite ${{ matrix.journal }} / ${{ inputs.records }} records
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        journal: [DELETE, WAL]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Run persistent storage benchmark
+        run: |
+          python benchmarks/benchmark_sqlite_store.py --records ${{ inputs.records }} --journal-mode ${{ matrix.journal }} --output sqlite-${{ matrix.journal }}.json
+          cat sqlite-${{ matrix.journal }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sqlite-${{ matrix.journal }}-${{ inputs.records }}
+          path: sqlite-${{ matrix.journal }}.json
+          if-no-files-found: error
+  cache:
+    name: Cached hybrid / ${{ inputs.records }} records
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Run cache and batch benchmark
+        run: |
+          python benchmarks/benchmark_cached_search.py --records ${{ inputs.records }} --repeat 7 --workers 4 > cache-hybrid.json
+          cat cache-hybrid.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cache-hybrid-${{ inputs.records }}
+          path: cache-hybrid.json
+          if-no-files-found: error
