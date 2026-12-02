@@ -66,7 +66,7 @@ def main():
       "python":platform.python_version(),"platform":platform.platform(),"engine":a.engine,
       "synthetic_records":a.records,"repeat_per_query":a.repeat,"top_k":a.limit,
       "dataset_build_ms":round(dataset_ms,3),"index_build_ms":round(build_ms,3),
-      "index_build_peak_additional_python_mib":extra,
+      "index_build_peak_additional_rss_mib":extra,
       "query_latency_ms":{"p50":pct(timings,.5),"p95":pct(timings,.95),"p99":pct(timings,.99),"mean":round(statistics.mean(timings),4)},
       "process_peak_rss_mib":peak_rss(),"queries":details,
       "scope":"Synthetic stress fixture only; not historical relevance or truth."},indent=2,sort_keys=True))
