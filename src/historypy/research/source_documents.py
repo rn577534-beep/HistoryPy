@@ -281,9 +281,9 @@ def find_evidence_passages(
         return ()
     matches: list[EvidencePassage] = []
     for passage in document.passages:
-        passage_tokens = set(
+        passage_tokens = {
             token.casefold() for token in re.findall(r"[^\W_]+", passage.text, flags=re.UNICODE)
-        )
+        }
         found = tuple(token for token in tokens if token in passage_tokens)
         score = round(len(found) / len(tokens), 4)
         if found and score >= min_score:
