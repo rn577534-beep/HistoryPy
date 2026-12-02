@@ -52,7 +52,7 @@ def main():
         baseline_rss=peak_rss()
         t=time.perf_counter(); build(); build_ms=(time.perf_counter()-t)*1000
         extra=max(0.0,peak_rss()-baseline_rss)
-    queries=("ArchiveProbe RareMarker","ArchiveProbe Bengal","period-17","Research Subject 500")
+    queries=("RareMarker","Bengal","period-17","Research Subject 500")
     def search(q): return search_dataset(data,q,limit=a.limit) if a.engine=="linear" else index.search(q,limit=a.limit)
     timings=[]; details=[]
     for q in queries:
