@@ -5,9 +5,8 @@ supports or refutes a claim, nor does it turn source counts into truth scores.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
 import hashlib
-import re
+from dataclasses import dataclass, replace
 from typing import Literal
 from urllib.parse import urlsplit, urlunsplit
 
@@ -44,7 +43,7 @@ class LiveClaim:
     object: str
 
     @classmethod
-    def create(cls, text: str, *, subject: str, predicate: str, object: str) -> "LiveClaim":
+    def create(cls, text: str, *, subject: str, predicate: str, object: str) -> LiveClaim:
         clean_text = _required(text, "claim text")
         clean_subject = _required(subject, "subject")
         clean_predicate = _required(predicate, "predicate")
