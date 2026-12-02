@@ -66,6 +66,8 @@ def main():
         search(q); runs=[]
         for _ in range(a.repeat):
             t=time.perf_counter(); hits=search(q); runs.append((time.perf_counter()-t)*1000)
+        if not hits:
+            raise RuntimeError(f"benchmark fixture produced no results for query: {q}")
         timings.extend(runs); details.append({"query":q,"result_count":len(hits),"top_ids":[h.record_id for h in hits[:10]]})
     print(json.dumps({"benchmark":"historypy-isolated-retrieval-engine-scale","version":__version__,
       "python":platform.python_version(),"platform":platform.platform(),"engine":a.engine,
