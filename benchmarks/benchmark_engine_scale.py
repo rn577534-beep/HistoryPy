@@ -1,4 +1,5 @@
 """Isolated synthetic scale benchmark for one retrieval engine per process."""
+# ruff: noqa: I001
 from __future__ import annotations
 
 import argparse
