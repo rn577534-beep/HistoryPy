@@ -73,10 +73,9 @@ def test_structured_disagreements_are_only_potential_conflicts():
     first = graph.add_claim(LiveClaim.create(
         "Agreement signed in capital.", subject="agreement", predicate="place", object="capital",
     ))
-    graph.add_claim(LiveClaim.create(
+    second = graph.add_claim(LiveClaim.create(
         "Agreement signed in port city.", subject="agreement", predicate="place", object="port city",
     ))
-    second = graph._claims[next(key for key, value in graph._claims.items() if value.object == "port city")]
     report = graph.report()
     assert len(report.potential_conflicts) == 1
     assert set(report.potential_conflicts[0].claim_ids) == {first.claim_id, second.claim_id}
