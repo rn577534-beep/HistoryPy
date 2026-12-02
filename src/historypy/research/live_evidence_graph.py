@@ -210,9 +210,11 @@ class LiveEvidenceGraph:
                 same_predicate = left.predicate.casefold() == right.predicate.casefold()
                 different_values = left.object.casefold() != right.object.casefold()
                 if same_subject and same_predicate and different_values:
+                    ordered_pair = tuple(sorted((left, right), key=lambda item: item.claim_id))
                     conflicts.append(PotentialConflict(
-                        tuple(sorted((left.claim_id, right.claim_id))),
-                        left.subject, left.predicate, (left.object, right.object),
+                        (ordered_pair[0].claim_id, ordered_pair[1].claim_id),
+                        left.subject, left.predicate,
+                        (ordered_pair[0].object, ordered_pair[1].object),
                     ))
         return LiveEvidenceGraphReport(
             tuple(summaries),
