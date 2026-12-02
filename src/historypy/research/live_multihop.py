@@ -1,8 +1,8 @@
 """Conservative live multi-hop query execution over public search providers."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 from historypy.research.hybrid import decompose_research_question
 from historypy.research.live import (
