@@ -95,7 +95,7 @@ def test_rejects_redirects_without_following_them():
 
 
 def test_evidence_search_validates_question_and_limits():
-    from historypy.research.source_documents import SourceDocument, DocumentPassage
+    from historypy.research.source_documents import DocumentPassage, SourceDocument
     doc = SourceDocument("https://example.org/doc", "https://example.org/doc",
                          "text/plain", None, None, None,
                          (DocumentPassage("A historical treaty record with a date.", "paragraph 1", 1),))
