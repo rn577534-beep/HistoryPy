@@ -3,9 +3,9 @@
 HistoryPy can search an original question and conservative sub-questions without a
 preloaded historical dataset:
 
-\`\`\`bash
+```bash
 historypy live "Who led the movement and what happened after it?" --multi-hop --max-hops 6
-\`\`\`
+```
 
 The first version reuses HistoryPy's existing text-only decomposition rules. It
 recognizes explicit comparison and conjunction patterns in English and French,
