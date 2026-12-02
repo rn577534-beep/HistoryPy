@@ -39,11 +39,11 @@ def load_questions(path: Path) -> list[dict[str, Any]]:
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
             if not isinstance(row, dict) or not isinstance(row.get("question"), str):
-                raise ValueError(f"Line {line_number} must contain a question string")
+                raise TypeError(f"Line {line_number} must contain a question string")
             gold_urls = row.get("gold_source_urls", [])
             gold_ids = row.get("gold_source_ids", [])
             if not isinstance(gold_urls, list) or not isinstance(gold_ids, list):
-                raise ValueError(f"Line {line_number}: gold source fields must be arrays")
+                raise TypeError(f"Line {line_number}: gold source fields must be arrays")
             if not gold_urls and not gold_ids:
                 raise ValueError(
                     f"Line {line_number} needs at least one independently annotated "
