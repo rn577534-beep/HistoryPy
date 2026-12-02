@@ -1,7 +1,23 @@
 """Isolated synthetic scale benchmark for one retrieval engine per process."""
 from __future__ import annotations
-import argparse, gc, json, platform, resource, statistics, time, tracemalloc
-from historypy import BM25SearchIndex, DatasetSearchIndex, HistoricalDataset, HistoricalPerson, HybridSearchIndex, __version__, search_dataset
+import argparse
+import gc
+import json
+import platform
+import resource
+import statistics
+import time
+import tracemalloc
+
+from historypy import (
+    BM25SearchIndex,
+    DatasetSearchIndex,
+    HistoricalDataset,
+    HistoricalPerson,
+    HybridSearchIndex,
+    __version__,
+    search_dataset,
+)
 
 def build_dataset(count):
     people=(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
