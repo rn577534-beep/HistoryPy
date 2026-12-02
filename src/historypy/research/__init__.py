@@ -186,6 +186,14 @@ from historypy.research.learning_engine import (
     create_learning_path,
 )
 from historypy.research.learning_html import render_learning_path_html
+from historypy.research.source_documents import (
+    DocumentPassage,
+    EvidencePassage,
+    SourceDocument,
+    SourceDocumentError,
+    SourceDocumentReader,
+    find_evidence_passages,
+)
 from historypy.research.live import (
     LiveHistoricalResearchEngine,
     LiveProviderFailure,
@@ -374,6 +382,12 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "WeightedRelationshipPath",
     "learning_experience_data",
     "LearningPreferences",
+    "DocumentPassage",
+    "EvidencePassage",
+    "SourceDocument",
+    "SourceDocumentError",
+    "SourceDocumentReader",
+    "find_evidence_passages",
     "LiveHistoricalResearchEngine",
     "LiveProviderFailure",
     "LiveQueryVariant",
