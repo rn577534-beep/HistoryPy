@@ -63,20 +63,19 @@ def load_questions(path: Path) -> list[dict[str, Any]]:
 
 def score_candidates(candidates, row: dict[str, Any], top_k: int) -> dict[str, float]:
     """Score against only supplied gold source identifiers; no inferred labels."""
-    retrieved: list[str] = []
-    for candidate in candidates:
-        record = candidate.record
-        retrieved.append(canonical_url(record.url) if record.url else "")
-        retrieved.append(f"{record.provider}:{record.external_id}")
     ranked: list[bool] = []
     seen: set[str] = set()
-    gold = row["gold_urls"] | row["gold_ids"]
-    for value in retrieved:
-        if value and value not in seen:
-            ranked.append(value in gold)
-            seen.add(value)
+    relevant_total = len(row["gold_urls"]) + len(row["gold_ids"])
+    for candidate in candidates:
+        record = candidate.record
+        url = canonical_url(record.url) if record.url else ""
+        source_id = f"{record.provider}:{record.external_id}"
+        identity = url or source_id
+        if not identity or identity in seen:
+            continue
+        seen.add(identity)
+        ranked.append(url in row["gold_urls"] or source_id in row["gold_ids"])
     top = ranked[:top_k]
-    relevant_total = len(gold)
     recall = sum(top) / relevant_total if relevant_total else 0.0
     first = next((rank for rank, relevant in enumerate(top, start=1) if relevant), None)
     return {
