@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: historypy-million-engine-benchmarks-v2
+  group: historypy-million-engine-benchmarks-v3
   cancel-in-progress: false
 jobs:
   retrieval:
