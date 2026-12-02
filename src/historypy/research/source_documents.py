@@ -266,16 +266,24 @@ def find_evidence_passages(
         raise ValueError("limit must be between 1 and 100")
     if not 0 <= min_score <= 1:
         raise ValueError("min_score must be between 0 and 1")
+    stopwords = {
+        "a", "an", "the", "was", "were", "is", "are", "be", "been", "being",
+        "of", "in", "on", "at", "to", "for", "from", "by", "and", "or", "with",
+        "what", "where", "when", "who", "why", "how", "which", "did", "does",
+        "do", "after", "before", "during", "that", "this",
+    }
     tokens = tuple(dict.fromkeys(
         token.casefold() for token in re.findall(r"[^\W_]+", question, flags=re.UNICODE)
-        if len(token) > 1
+        if len(token) > 1 and token.casefold() not in stopwords
     ))
     if not tokens:
         return ()
     matches: list[EvidencePassage] = []
     for passage in document.passages:
-        folded = passage.text.casefold()
-        found = tuple(token for token in tokens if token in folded)
+        passage_tokens = set(
+            token.casefold() for token in re.findall(r"[^\W_]+", passage.text, flags=re.UNICODE)
+        )
+        found = tuple(token for token in tokens if token in passage_tokens)
         score = round(len(found) / len(tokens), 4)
         if found and score >= min_score:
             matches.append(EvidencePassage(
