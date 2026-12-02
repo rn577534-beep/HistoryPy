@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Sequence
 
+from historypy.research.hybrid import decompose_research_question
 from historypy.research.live import (
     LiveHistoricalResearchEngine,
     LiveProviderFailure,
@@ -11,7 +12,6 @@ from historypy.research.live import (
     LiveSourceCandidate,
     _canonical_url,
 )
-from historypy.research.hybrid import decompose_research_question
 
 
 @dataclass(frozen=True, slots=True)
