@@ -1,4 +1,5 @@
 """Isolated synthetic scale benchmark for one retrieval engine per process."""
+
 import argparse
 import gc
 import json
