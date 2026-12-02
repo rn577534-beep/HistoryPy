@@ -13,7 +13,6 @@ import json
 import os
 import platform
 import resource
-import statistics
 import time
 from collections import Counter
 from pathlib import Path
