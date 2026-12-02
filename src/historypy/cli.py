@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
                 lines.append("")
             lines.extend(["## Limitations", ""])
             lines.extend("- " + warning for warning in report.warnings)
-            _write_output("\\n".join(lines), args.output)
+            _write_output("\n".join(lines), args.output)
             return 0
         dataset = load_dataset(args.dataset, validate=False)
         if args.command == "validate":
