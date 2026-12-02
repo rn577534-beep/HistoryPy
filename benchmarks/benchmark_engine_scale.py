@@ -4,13 +4,10 @@ import argparse, gc, json, platform, resource, statistics, time, tracemalloc
 from historypy import BM25SearchIndex, DatasetSearchIndex, HistoricalDataset, HistoricalPerson, HybridSearchIndex, __version__, search_dataset
 
 def build_dataset(count):
-    rows=[]
-    for i in range(count):
-        rare=i%997==0
-        rows.append(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
-            occupations=("merchant","scholar") if rare else ("administrator",),
-            description=f"ArchiveProbe {'Bengal' if i%991==0 else 'Europe'} {'RareMarker' if rare else 'ordinary'} period-{i%40} region-{i%25} record-{i:09d}"))
-    data=HistoricalDataset(people=tuple(rows)); data.require_valid(); return data
+    people=(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
+        occupations=("merchant","scholar") if i%997==0 else ("administrator",),
+        description=f"ArchiveProbe {'Bengal' if i%991==0 else 'Europe'} {'RareMarker' if i%997==0 else 'ordinary'} period-{i%40} region-{i%25} record-{i:09d}") for i in range(count))
+    data=HistoricalDataset(people=people); data.require_valid(); return data
 
 def peak_extra(operation):
     gc.collect(); tracemalloc.start()
