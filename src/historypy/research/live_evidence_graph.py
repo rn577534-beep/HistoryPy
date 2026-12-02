@@ -12,7 +12,6 @@ from urllib.parse import urlsplit, urlunsplit
 
 from historypy.research.source_documents import EvidencePassage, SourceDocument
 
-
 EvidenceAssessment = Literal["supports", "challenges", "context", "unclear"]
 
 
