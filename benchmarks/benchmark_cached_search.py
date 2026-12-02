@@ -77,10 +77,12 @@ def run_benchmark(record_count: int, repeat: int, workers: int) -> dict[str, obj
     queries = (
         query,
         "CacheProbe Bengal",
-        "raremark er maritime archive",
+        "raremark maritime archive",
         "Historical Person",
     )
     baseline = hybrid.search(query, limit=20)
+    if not baseline:
+        raise RuntimeError("cache benchmark fixture produced no baseline results")
     first_cached = cached.search(query, limit=20)
     if first_cached != baseline:
         raise RuntimeError("cached and uncached search results differ")
