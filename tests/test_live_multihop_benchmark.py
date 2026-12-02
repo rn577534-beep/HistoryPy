@@ -14,7 +14,7 @@ def test_metrics_require_and_use_researcher_supplied_source_ids():
             })()
 
     row = {
-        "gold_urls": {"https://archive.example/doc"},
+        "gold_urls": set(),
         "gold_ids": {"Archive:42"},
     }
     candidates = [
