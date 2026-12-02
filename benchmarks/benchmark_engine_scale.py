@@ -58,7 +58,10 @@ def main():
             if a.engine=="trigram": index=DatasetSearchIndex.build(data)
             elif a.engine=="bm25": index=BM25SearchIndex.build(data)
             else: index=HybridSearchIndex(DatasetSearchIndex.build(data),BM25SearchIndex.build(data))
-        extra=peak_extra(build); t=time.perf_counter(); build(); build_ms=(time.perf_counter()-t)*1000
+        extra=peak_extra(build)
+        index=None
+        gc.collect()
+        t=time.perf_counter(); build(); build_ms=(time.perf_counter()-t)*1000
     queries=("ArchiveProbe RareMarker","ArchiveProbe Bengal","period-17","Research Subject 500")
     def search(q): return search_dataset(data,q,limit=a.limit) if a.engine=="linear" else index.search(q,limit=a.limit)
     timings=[]; details=[]
