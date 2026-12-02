@@ -204,6 +204,11 @@ from historypy.research.live_evidence_graph import (
     LiveEvidenceLink,
     PotentialConflict,
 )
+from historypy.research.live_multihop import (
+    LiveMultiHopResearchEngine,
+    LiveMultiHopResearchReport,
+    LiveResearchHop,
+)
 from historypy.research.live import (
     LiveHistoricalResearchEngine,
     LiveProviderFailure,
@@ -406,6 +411,9 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "LiveEvidenceGraphReport",
     "LiveEvidenceLink",
     "PotentialConflict",
+    "LiveMultiHopResearchEngine",
+    "LiveMultiHopResearchReport",
+    "LiveResearchHop",
     "LiveHistoricalResearchEngine",
     "LiveProviderFailure",
     "LiveQueryVariant",
