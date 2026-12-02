@@ -20,6 +20,7 @@ from historypy import (
     search_dataset,
 )
 
+
 def build_dataset(count):
     people=(HistoricalPerson(id=f"bench-person-{i:09d}",name=f"Research Subject {i:09d}",
         occupations=("merchant","scholar") if i%997==0 else ("administrator",),
