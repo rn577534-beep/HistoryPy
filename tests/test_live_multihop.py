@@ -1,4 +1,9 @@
-from historypy import ExternalRecord, LiveHistoricalResearchEngine, LiveMultiHopResearchEngine, LiveQueryVariant
+from historypy import (
+    ExternalRecord,
+    LiveHistoricalResearchEngine,
+    LiveMultiHopResearchEngine,
+    LiveQueryVariant,
+)
 
 
 class RecordingProvider:
