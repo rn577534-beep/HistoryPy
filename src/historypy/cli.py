@@ -12,6 +12,7 @@ from historypy.research import (
     HistoricalResearchWorkflow,
     LearningPreferences,
     LiveHistoricalResearchEngine,
+    LiveMultiHopResearchEngine,
     LiveQueryVariant,
     ResearchQueryVariant,
     SourceDocumentReader,
@@ -55,6 +56,8 @@ def build_parser() -> argparse.ArgumentParser:
     live.add_argument("--limit", type=int, default=10, help="results per provider")
     live.add_argument("--max-results", type=int, default=30)
     live.add_argument("--inspect-top", type=int, default=0, help="inspect this many original source URLs")
+    live.add_argument("--multi-hop", action="store_true", help="search explicit sub-questions as separate hops")
+    live.add_argument("--max-hops", type=int, default=6, help="maximum multi-hop queries (1..8)")
     live.add_argument("--output", type=Path)
 
     validate = subparsers.add_parser("validate", help="validate a dataset JSON file")
@@ -126,11 +129,42 @@ def main(argv: list[str] | None = None) -> int:
                 if not separator or not language.strip() or not variant_text.strip():
                     raise ValueError("--variant must use LANG=TEXT")
                 variants.append(LiveQueryVariant(text=variant_text.strip(), language=language.strip()))
-            report = LiveHistoricalResearchEngine().search(args.question, variants=tuple(variants), limit_per_provider=args.limit, max_candidates=args.max_results)
-            lines = ["# Live research: " + report.question, "", "Candidates: " + str(len(report.candidates)) + " | provider failures: " + str(len(report.failures)), ""]
+            if args.multi_hop:
+                report = LiveMultiHopResearchEngine().search(
+                    args.question, variants=tuple(variants), max_hops=args.max_hops,
+                    limit_per_provider=args.limit, max_candidates=args.max_results,
+                )
+            else:
+                report = LiveHistoricalResearchEngine().search(
+                    args.question, variants=tuple(variants),
+                    limit_per_provider=args.limit, max_candidates=args.max_results,
+                )
+            lines = ["# Live research: " + report.question, ""]
+            if args.multi_hop:
+                lines.extend([
+                    "Hops: " + str(report.hop_count) + " | hops with results: "
+                    + ", ".join(str(value) for value in report.hops_with_results),
+                    "",
+                ])
+                for hop in report.hops:
+                    lines.extend(["## Hop " + str(hop.hop_index) + ": " + hop.query, "Candidates: " + str(len(hop.candidates)), ""])
+            lines.extend([
+                "Candidates: " + str(len(report.candidates))
+                + " | provider failures: " + str(len(report.failures)),
+                "",
+            ])
             for index, candidate in enumerate(report.candidates, 1):
                 record = candidate.record
-                lines.extend(["## " + str(index) + ". " + record.title, "- Provider: " + record.provider, "- URL: " + str(record.url), "- Retrieval relevance (not truth): " + format(candidate.relevance_score, ".3f"), "- Matched terms: " + ", ".join(candidate.matched_terms), "- Description: " + (record.description or "No description"), ""])
+                lines.extend([
+                    "## " + str(index) + ". " + record.title,
+                    "- Provider: " + record.provider,
+                    "- URL: " + str(record.url),
+                    "- Retrieval relevance (not truth): "
+                    + format(candidate.relevance_score, ".3f"),
+                    "- Matched terms: " + ", ".join(candidate.matched_terms),
+                    "- Description: " + (record.description or "No description"),
+                    "",
+                ])
             if args.inspect_top:
                 reader = SourceDocumentReader()
                 inspected = set()
@@ -141,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
                     inspected.add(url)
                     try:
                         document = reader.read(url)
-                        hits = find_evidence_passages(document, report.question, limit=5)
+                        hits = find_evidence_passages(document, candidate.query, limit=5)
                         lines.extend(["## Original source: " + (document.title or url), "- URL: " + url, "- Extracted passages: " + str(len(document.passages)), ""])
                         for hit in hits:
                             lines.append("- **" + hit.locator + "** (lexical match " + format(hit.relevance_score, ".2f") + "): " + hit.quote)
