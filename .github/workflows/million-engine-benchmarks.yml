@@ -46,7 +46,6 @@ jobs:
           name: engine-${{ matrix.engine }}-${{ inputs.records || '1000000' }}
           path: engine-${{ matrix.engine }}.json
           if-no-files-found: error
-    needs: []
   sqlite:
     needs: retrieval
     name: SQLite ${{ matrix.journal }} / ${{ inputs.records || '1000000' }} records
