@@ -9,7 +9,6 @@ import platform
 import resource
 import statistics
 import time
-import tracemalloc
 
 from historypy import (
     BM25SearchIndex,
@@ -28,13 +27,6 @@ def build_dataset(count):
         occupations=("merchant","scholar") if i%997==0 else ("administrator",),
         description=f"ArchiveProbe {'Bengal' if i%991==0 else 'Europe'} {'RareMarker' if i%997==0 else 'ordinary'} period-{i%40} region-{i%25}") for i in range(count))
     data=HistoricalDataset(people=people); data.require_valid(); return data
-
-def peak_extra(operation):
-    gc.collect(); tracemalloc.start()
-    try:
-        base,_=tracemalloc.get_traced_memory(); tracemalloc.reset_peak(); operation()
-        _,peak=tracemalloc.get_traced_memory(); return round(max(0,peak-base)/1048576,3)
-    finally: tracemalloc.stop()
 
 def peak_rss():
     v=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -58,10 +50,9 @@ def main():
             if a.engine=="trigram": index=DatasetSearchIndex.build(data)
             elif a.engine=="bm25": index=BM25SearchIndex.build(data)
             else: index=HybridSearchIndex(DatasetSearchIndex.build(data),BM25SearchIndex.build(data))
-        extra=peak_extra(build)
-        index=None
-        gc.collect()
+        baseline_rss=peak_rss()
         t=time.perf_counter(); build(); build_ms=(time.perf_counter()-t)*1000
+        extra=max(0.0,peak_rss()-baseline_rss)
     queries=("ArchiveProbe RareMarker","ArchiveProbe Bengal","period-17","Research Subject 500")
     def search(q): return search_dataset(data,q,limit=a.limit) if a.engine=="linear" else index.search(q,limit=a.limit)
     timings=[]; details=[]
