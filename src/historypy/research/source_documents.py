@@ -5,12 +5,13 @@ is true. Search matches are passages for human/researcher review, not conclusion
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from html.parser import HTMLParser
 import ipaddress
 import re
 import socket
-from typing import Callable
+from collections.abc import Callable
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from typing import ClassVar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -59,7 +60,7 @@ class _NoRedirect(HTTPRedirectHandler):
 
 
 class _HTMLTextParser(HTMLParser):
-    BLOCKS = {"p", "blockquote", "li", "h1", "h2", "h3", "h4", "h5", "h6"}
+    BLOCKS: ClassVar[frozenset[str]] = frozenset({"p", "blockquote", "li", "h1", "h2", "h3", "h4", "h5", "h6"})
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
