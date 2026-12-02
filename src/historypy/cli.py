@@ -11,6 +11,10 @@ from historypy.io import load_dataset
 from historypy.research import (
     HistoricalResearchWorkflow,
     LearningPreferences,
+    LiveHistoricalResearchEngine,
+    LiveQueryVariant,
+    SourceDocumentReader,
+    find_evidence_passages,
     ResearchQueryVariant,
     audit_citation_completeness,
     build_historical_dossier,
@@ -44,6 +48,14 @@ def build_parser() -> argparse.ArgumentParser:
         description="Validate, audit, and export evidence-aware historical datasets.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    live = subparsers.add_parser("live", help="search live public sources without a local dataset")
+    live.add_argument("question")
+    live.add_argument("--variant", action="append", default=[], metavar="LANG=TEXT")
+    live.add_argument("--limit", type=int, default=10, help="results per provider")
+    live.add_argument("--max-results", type=int, default=30)
+    live.add_argument("--inspect-top", type=int, default=0, help="inspect this many original source URLs")
+    live.add_argument("--output", type=Path)
 
     validate = subparsers.add_parser("validate", help="validate a dataset JSON file")
     validate.add_argument("dataset", type=Path)
@@ -103,6 +115,49 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command == "live":
+            if not 1 <= args.limit <= 100 or not 1 <= args.max_results <= 1000:
+                raise ValueError("--limit must be 1..100 and --max-results must be 1..1000")
+            if not 0 <= args.inspect_top <= args.max_results:
+                raise ValueError("--inspect-top must be between 0 and --max-results")
+            variants = []
+            for raw in args.variant:
+                language, separator, variant_text = raw.partition("=")
+                if not separator or not language.strip() or not variant_text.strip():
+                    raise ValueError("--variant must use LANG=TEXT")
+                variants.append(LiveQueryVariant(text=variant_text.strip(), language=language.strip()))
+            report = LiveHistoricalResearchEngine().search(args.question, variants=tuple(variants), limit_per_provider=args.limit, max_candidates=args.max_results)
+            lines = ["# Live research: " + report.question, "", "Candidates: " + str(len(report.candidates)) + " | provider failures: " + str(len(report.failures)), ""]
+            for index, candidate in enumerate(report.candidates, 1):
+                record = candidate.record
+                lines.extend(["## " + str(index) + ". " + record.title, "- Provider: " + record.provider, "- URL: " + str(record.url), "- Retrieval relevance (not truth): " + format(candidate.relevance_score, ".3f"), "- Matched terms: " + ", ".join(candidate.matched_terms), "- Description: " + (record.description or "No description"), ""])
+            if args.inspect_top:
+                reader = SourceDocumentReader()
+                inspected = set()
+                for candidate in report.candidates:
+                    url = candidate.record.url
+                    if not url or url in inspected or len(inspected) >= args.inspect_top:
+                        continue
+                    inspected.add(url)
+                    try:
+                        document = reader.read(url)
+                        hits = find_evidence_passages(document, report.question, limit=5)
+                        lines.extend(["## Original source: " + (document.title or url), "- URL: " + url, "- Extracted passages: " + str(len(document.passages)), ""])
+                        for hit in hits:
+                            lines.append("- **" + hit.locator + "** (lexical match " + format(hit.relevance_score, ".2f") + "): " + hit.quote)
+                        if not hits:
+                            lines.append("- No lexical matches found in extracted text.")
+                        lines.append("")
+                    except (OSError, ValueError) as exc:
+                        lines.extend(["## Source inspection failed: " + url, str(exc), ""])
+            if report.failures:
+                lines.extend(["## Provider failures", ""])
+                lines.extend("- " + item.provider + " (" + item.query + "): " + item.error for item in report.failures)
+                lines.append("")
+            lines.extend(["## Limitations", ""])
+            lines.extend("- " + warning for warning in report.warnings)
+            _write_output("\\n".join(lines), args.output)
+            return 0
         dataset = load_dataset(args.dataset, validate=False)
         if args.command == "validate":
             dataset.require_valid()
