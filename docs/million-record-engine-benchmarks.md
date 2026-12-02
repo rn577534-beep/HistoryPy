@@ -18,7 +18,7 @@ python benchmarks/benchmark_cached_search.py --records 1000000 --repeat 7 --work
 python benchmarks/benchmark_sqlite_store.py --records 1000000 --journal-mode WAL
 ```
 
-Reports include dataset/index build time, additional Python allocations,
+Reports include dataset/index build time, incremental process peak RSS during index construction,
 process peak RSS, p50/p95/p99 query latency, result counts and top IDs.
 SQLite reports save/query time, DB size, FTS5, integrity and reopen parity.
 Synthetic results do not establish historical accuracy; Recall/MRR/nDCG must
