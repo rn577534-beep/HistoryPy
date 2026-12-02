@@ -194,6 +194,16 @@ from historypy.research.source_documents import (
     SourceDocumentReader,
     find_evidence_passages,
 )
+from historypy.research.live_evidence_graph import (
+    ClaimEvidenceSummary,
+    EvidenceAssessment,
+    LiveClaim,
+    LiveEvidence,
+    LiveEvidenceGraph,
+    LiveEvidenceGraphReport,
+    LiveEvidenceLink,
+    PotentialConflict,
+)
 from historypy.research.live import (
     LiveHistoricalResearchEngine,
     LiveProviderFailure,
@@ -388,6 +398,14 @@ __all__ = [  # noqa: RUF022 - preserve public API grouping
     "SourceDocumentError",
     "SourceDocumentReader",
     "find_evidence_passages",
+    "ClaimEvidenceSummary",
+    "EvidenceAssessment",
+    "LiveClaim",
+    "LiveEvidence",
+    "LiveEvidenceGraph",
+    "LiveEvidenceGraphReport",
+    "LiveEvidenceLink",
+    "PotentialConflict",
     "LiveHistoricalResearchEngine",
     "LiveProviderFailure",
     "LiveQueryVariant",
