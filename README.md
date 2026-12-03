@@ -1,8 +1,79 @@
 # HistoryPy
 
-An evidence-aware Python toolkit for historical research, chronology, structured datasets, and relationship analysis.
+**An evidence-aware Python library for historical research, digital humanities, chronology, and source analysis.**
 
-HistoryPy is designed to help researchers represent historical information without flattening uncertainty or disagreement into unsupported certainty. It separates events, claims, sources, evidence, people, places, organizations, and analytical results.
+HistoryPy helps researchers build structured historical datasets and investigate how events, people, places, organizations, claims, sources, and evidence relate to one another. It combines historical data modelling with chronology tools, knowledge graphs, source-provenance audits, entity-resolution suggestions, research discovery, and retrieval evaluation.
+
+It is designed for historians, students, archivists, digital-humanities projects, and Python developers who need a transparent way to organize and inspect historical information.
+
+## Install
+
+```bash
+python -m pip install --upgrade historypy
+```
+
+Requires **Python 3.10 or newer**. The package is published on [PyPI](https://pypi.org/project/historypy/).
+
+## What you can do with HistoryPy
+
+- **Model historical data:** represent events, people, places, civilizations, organizations, dates, claims, sources, evidence, and relationships in structured datasets.
+- **Explore chronology:** compare uncertain date intervals, query overlapping events, and build timelines while preserving calendar metadata.
+- **Analyze relationships:** traverse knowledge graphs, find relationship paths, and export graph data for visualization.
+- **Audit evidence and provenance:** keep supporting and contradicting evidence separate, inspect citation completeness, and identify recorded source dependencies.
+- **Review possible entity matches:** compare names and aliases across records; suggestions remain review-only and are never silently merged.
+- **Discover external sources:** search supported library, archive, cultural-heritage, and knowledge providers for bibliographic metadata.
+- **Evaluate retrieval:** compare lexical, trigram, BM25, semantic, and hybrid retrieval against researcher-reviewed relevance judgments.
+- **Export research outputs:** work with JSON, multi-table CSV bundles, GeoJSON, Graphviz, timelines, and self-contained HTML reports.
+
+## Quick start
+
+```python
+from historypy import (
+    HistoricalDate,
+    HistoricalDataset,
+    HistoricalEvent,
+    HistoricalPerson,
+    HistoricalPlace,
+    HistoricalRelationship,
+    RelationshipGraph,
+    search_dataset,
+)
+
+person = HistoricalPerson(id="person-001", name="Example historical person")
+place = HistoricalPlace(id="place-001", name="Example historical place")
+event = HistoricalEvent(
+    id="event-001",
+    title="Example event",
+    date=HistoricalDate(
+        earliest="1947-08-14",
+        latest="1947-08-14",
+        precision="day",
+        calendar="gregorian",
+    ),
+    place_ids=(place.id,),
+)
+relationship = HistoricalRelationship(
+    id="relationship-001",
+    subject_id=person.id,
+    predicate="associated_with",
+    object_id=place.id,
+)
+dataset = HistoricalDataset(
+    people=(person,),
+    places=(place,),
+    events=(event,),
+    relationships=(relationship,),
+)
+dataset.require_valid()
+
+graph = RelationshipGraph.from_dataset(dataset)
+print(graph.neighbors(person.id))
+print(search_dataset(dataset, "historical person"))
+```
+
+## Important research limitations
+
+HistoryPy is a **research and analysis toolkit, not a pre-verified historical database or an automated truth detector**. It does not independently authenticate sources, decide which historical interpretation is correct, or turn search relevance into proof. Source independence can only be assessed where provenance relationships have been recorded; an unknown relationship is not evidence of independence. Retrieval metrics measure performance against the relevance labels supplied by researchers.
 
 ## Principles
 
